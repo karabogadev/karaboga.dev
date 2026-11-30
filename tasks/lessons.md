@@ -36,3 +36,18 @@ Scroll-reveal dekorasyondur; altında sakladığı içerik sayfanın amacıdır.
 `opacity: 0` varsayılanını asenkron bir observer'a bağlarken mutlaka zaman
 aşımlı bir güvenlik ağı bırak — observer ateşlenmezse içerik kalıcı olarak
 görünmez kalır ve bu sessiz bir hatadır.
+
+## Katmanlı CSS ve figürler
+
+2026-11-30 yeniden tasarımında doğrulama ve inceleme şunları yakaladı; hepsi
+"doğru görünen ama ölçünce yanlış çıkan" türden:
+
+- `@layer page`, `chrome` katmanını özgüllüğe ve medya sorgusuna bakmadan ezer.
+  Sayfa katmanına yazılan geniş bir `max-width` kuralı, ortak dosyadaki mobil
+  kuralı da ezer. Sayfa katmanındaki medya sorgularını iki uçtan sınırla.
+- `.fig .h` gibi belge kuralları bir `<use>` kopyasının içine ulaşmaz; stil
+  alması gereken SVG parçası iki kez yazılır.
+- Container query eşiğini yazmadan önce kabın gerçekten ulaşabildiği genişliğe
+  bak: 480px altı için yazılan kural, hiç 480px olmayan kapta her zaman geçerlidir.
+- Figür de bir iddiadır. Şerit sayısı gibi "çizerken uydurulan" ayrıntı, metindeki
+  rakam kadar kaynağından doğrulanır (bkz. "Yazılara konan iddialar").
