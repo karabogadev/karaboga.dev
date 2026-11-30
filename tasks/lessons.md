@@ -63,5 +63,8 @@ kaldırttı. Kural:
   metni tekrar ediyorsa ya da yalnızca süsse ekleme.
 - Canlı değişen metin (saat, ölçüm) varsayılan olarak yok. Hareketli süs,
   metin değil çizgi olmalı.
-- Mobilde hero'da isimden önce birden fazla satır meta olmamalı.
+- Mobilde hero'da isimden önce meta satırı olmamalı.
+- Cihat'ın ölçüsü çıkarılan şeylerde belli oldu: slogan/alt başlık, rol ve
+  müsaitlik etiketi, bölüm tanıtım cümleleri, "konuşalım" türü açıklamalar da
+  fazlalık. Bir bölüm başlığı ve içeriğinden ibaret; yeni metin önerme.
 

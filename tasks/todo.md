@@ -85,7 +85,11 @@ canlı saat ve "İstanbul, Türkiye", ismin altındaki piksel sayacı (Safari'de
 `ResizeObserver loop` hatası da veriyordu), işaretin alt yazısı ve koordinatları,
 "Fig. N" satırları, figürlerde metni tekrar eden etiketler (tam kare hızı, kayıt,
 ekran görüntüsü, dokunma, BLoC, Hive CE, index.html, site.css, 12 col) ve
-kolofondaki yazı tipi cümlesi. Künye şeridi rol + müsaitlik olarak kaldı.
+kolofondaki yazı tipi cümlesi. Ardından Cihat tek tek saydı ve şunlar da silindi:
+hero alt başlığı ("Thoughtful apps, solid engineering."), künye şeridinin tamamı
+("Mobile Software Engineer", "Open to new projects"), İşler / Notlar / Deneyim
+tanıtım cümleleri ve iletişim açıklaması. Hero artık isim, çizgi, tek paragraf,
+iki bağlantı ve işaretten ibaret.
 
 **Cihat'ın bilmesi gerekenler:**
 - "Tek dosya index.html" kimliği bitti; `README.md` ve `DESIGN.md` buna göre yazıldı.
