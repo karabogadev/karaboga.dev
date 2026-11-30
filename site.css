@@ -1,0 +1,632 @@
+/* karaboga.dev — the one shared stylesheet. Every page links it; page-only
+   rules live in that page's own <style> inside `@layer page`.
+   The system is documented in DESIGN.md. */
+@layer reset, tokens, base, chrome, components, page;
+
+@layer reset {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+    margin: 0;
+  }
+}
+
+/* ---------- tokens ---------- */
+@layer tokens {
+  :root {
+    /* two voices: the serif is the person, the lettering is the drawing */
+    --serif:
+      "Newsreader", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia,
+      serif;
+    --lettering:
+      "Sofia Sans Semi Condensed", "DIN Alternate", "Roboto Condensed",
+      "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+    /* type scale */
+    --t-name: clamp(3.75rem, 14.5vw, 10.5rem);
+    --t-display: clamp(2.5rem, 6.2vw, 5rem);
+    --t-statement: clamp(1.7rem, 3.1vw, 2.6rem);
+    --t-title: clamp(1.55rem, 2.2vw, 2rem);
+    --t-heading: clamp(1.3rem, 1.7vw, 1.5rem);
+    --t-lead: clamp(1.15rem, 1.35vw, 1.3rem);
+    --t-body: 1.125rem;
+    --t-small: 1rem;
+    --t-label: 0.9375rem;
+    --t-caption: 0.8125rem;
+
+    /* layout */
+    --wrap: 80rem;
+    --pad: clamp(1.25rem, 4vw, 3rem);
+    --gutter: clamp(1rem, 2.5vw, 2rem);
+    --meta: 9.5rem;
+    --section: clamp(5rem, 10vw, 8.5rem);
+
+    /* motion */
+    --ease: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-io: cubic-bezier(0.65, 0, 0.35, 1);
+    --d-1: 0.18s;
+    --d-2: 0.35s;
+
+    /* stacking */
+    --z-overlay: 10;
+    --z-header: 20;
+    --z-skip: 30;
+
+    /* the bull, without its tile: one source for every header */
+    --mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='12 14 76 72'%3E%3Cpath d='M14 17c1 21 15 34 36 34s35-13 36-34c-6 13-19 21-36 21S20 30 14 17Z'/%3E%3Cpath fill-rule='evenodd' d='M31 43h38l-6 27c-2 9-7 13-13 13s-11-4-13-13Zm8 12 7 4-2 3Zm22 0-7 4 2 3Z'/%3E%3C/svg%3E");
+  }
+
+  /* light: a blueline print — blue-black ink and indigo line work on paper */
+  [data-theme="light"] {
+    --ground: #f3f4f1;
+    --ink: #141a2b;
+    --ink-2: #4a5266;
+    --ink-3: #5c6478;
+    --line: #d5d9e0;
+    --line-strong: #99a1b4;
+    --accent: #2b3fae;
+    --fig: #2b3fae;
+    --fig-soft: rgba(43, 63, 174, 0.42);
+    --fig-tint: rgba(43, 63, 174, 0.07);
+    --red: #c7372b;
+    --ok: #1f8f55;
+    --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .08 0 0 0 0 .1 0 0 0 0 .17 0 0 0 1.5 -.62'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)' opacity='.11'/%3E%3C/svg%3E");
+    color-scheme: light;
+  }
+
+  /* dark: the blueprint of the same sheet — pale lines on Prussian blue */
+  [data-theme="dark"] {
+    --ground: #0d2038;
+    --ink: #edf2fb;
+    --ink-2: #b3c0d6;
+    --ink-3: #8b9ab3;
+    --line: rgba(207, 224, 255, 0.18);
+    --line-strong: rgba(207, 224, 255, 0.44);
+    --accent: #9ec1ff;
+    --fig: #dbe7ff;
+    --fig-soft: rgba(219, 231, 255, 0.42);
+    --fig-tint: rgba(219, 231, 255, 0.07);
+    --red: #ff8872;
+    --ok: #4cc38a;
+    --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .86 0 0 0 0 .91 0 0 0 0 1 0 0 0 1.5 -.62'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)' opacity='.1'/%3E%3C/svg%3E");
+    color-scheme: dark;
+  }
+}
+
+/* ---------- base ---------- */
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    background: var(--ground) var(--grain);
+    color: var(--ink);
+    font: 400 var(--t-body) / 1.6 var(--serif);
+    font-optical-sizing: auto;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  main {
+    flex: 1;
+  }
+  h1,
+  h2,
+  h3 {
+    font-weight: 400;
+  }
+  a {
+    color: inherit;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+  }
+  button {
+    font: inherit;
+    letter-spacing: inherit;
+    color: inherit;
+    cursor: pointer;
+  }
+  button,
+  a {
+    -webkit-tap-highlight-color: transparent;
+  }
+  svg {
+    display: block;
+    flex-shrink: 0;
+  }
+  ::selection {
+    background: var(--red);
+    color: var(--ground);
+  }
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+}
+
+/* ---------- chrome: what every page wears ---------- */
+@layer chrome {
+  .wrap {
+    width: 100%;
+    max-width: var(--wrap);
+    padding-inline: var(--pad);
+    margin-inline: auto;
+  }
+  .skip {
+    position: fixed;
+    left: 1rem;
+    top: -5rem;
+    z-index: var(--z-skip);
+    padding: 0.75rem 1rem;
+    border-radius: 2px;
+    background: var(--ink);
+    color: var(--ground);
+    font: 500 var(--t-label) / 1 var(--lettering);
+    text-decoration: none;
+  }
+  .skip:focus {
+    top: 1rem;
+  }
+
+  .site-header {
+    position: relative;
+    z-index: var(--z-header);
+    background: var(--ground) var(--grain);
+    font-family: var(--lettering);
+    letter-spacing: 0.01em;
+  }
+  .header-inner {
+    position: relative;
+    min-height: 4.25rem;
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+  }
+  /* the rule under the header is a ruler: one tick per grid column */
+  .header-inner::after {
+    content: "";
+    position: absolute;
+    inset: auto var(--pad) 0;
+    height: 6px;
+    border-bottom: 1px solid var(--line);
+    border-right: 1px solid var(--line-strong);
+    background: repeating-linear-gradient(
+      to right,
+      var(--line-strong) 0 1px,
+      transparent 1px calc((100% - 11 * var(--gutter)) / 12 + var(--gutter))
+    );
+    pointer-events: none;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-height: 44px;
+    font-size: var(--t-label);
+    font-weight: 500;
+    color: inherit;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .brand-mark {
+    width: 1.45rem;
+    aspect-ratio: 76 / 72;
+    background: currentColor;
+    -webkit-mask: var(--mark) center / contain no-repeat;
+    mask: var(--mark) center / contain no-repeat;
+  }
+  .site-nav {
+    display: flex;
+    gap: 1.75rem;
+    margin-left: auto;
+  }
+  .crumb {
+    margin-left: auto;
+  }
+  .site-nav a,
+  .crumb {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    font-size: var(--t-label);
+    color: var(--ink-2);
+    text-decoration: none;
+    transition: color var(--d-1);
+  }
+  .site-nav a:hover,
+  .site-nav a[aria-current],
+  .crumb:hover,
+  .crumb[aria-current] {
+    color: var(--ink);
+  }
+  /* "you are here": a redline mark on the ruler, under the current link */
+  .site-nav a[aria-current]::after,
+  .crumb[aria-current]::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 calc((44px - 4.25rem) / 2);
+    height: 2px;
+    background: var(--red);
+  }
+
+  .site-footer {
+    font-family: var(--lettering);
+    letter-spacing: 0.01em;
+  }
+  .footer-inner {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.25rem 1.5rem;
+    padding-block: 1.1rem 1.75rem;
+    border-top: 1px solid var(--line-strong);
+  }
+  .footer-note {
+    color: var(--ink-3);
+    font-size: var(--t-caption);
+  }
+  .footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 1.5rem;
+  }
+  .footer-links a,
+  .footer-links button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    min-height: 44px;
+    padding: 0;
+    border: 0;
+    background: none;
+    font-size: var(--t-caption);
+    color: var(--ink-2);
+    text-decoration: none;
+    transition: color var(--d-1);
+  }
+  .footer-links a:hover,
+  .footer-links button:hover,
+  .footer-links button[aria-pressed="true"] {
+    color: var(--ink);
+  }
+  .footer-links svg {
+    width: 12px;
+    height: 12px;
+  }
+
+  @media (max-width: 760px) {
+    .header-inner {
+      flex-wrap: wrap;
+      gap: 0 1rem;
+      padding-top: 0.4rem;
+      min-height: 0;
+    }
+    /* the layout is one column here, so the ruler is a plain rule */
+    .header-inner::after {
+      height: 0;
+      border-right: 0;
+      background: none;
+    }
+    .site-nav {
+      order: 3;
+      width: 100%;
+      justify-content: space-between;
+      margin: 0;
+      gap: 0.5rem;
+    }
+    .site-nav a[aria-current]::after,
+    .crumb[aria-current]::after {
+      bottom: 0;
+    }
+    .footer-inner {
+      flex-direction: column;
+      align-items: start;
+    }
+  }
+}
+
+/* ---------- components shared by more than one page ---------- */
+@layer components {
+  /* the period after the name, and after 404 */
+  .dot {
+    color: var(--red);
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    min-height: 48px;
+    padding: 0.7rem 1.3rem;
+    border: 1px solid var(--ink);
+    border-radius: 2px;
+    background: var(--ink);
+    color: var(--ground);
+    font: 500 var(--t-label) / 1 var(--lettering);
+    letter-spacing: 0.015em;
+    text-decoration: none;
+    transition:
+      background var(--d-2) var(--ease),
+      color var(--d-2) var(--ease);
+  }
+  .btn:hover {
+    background: transparent;
+    color: var(--ink);
+  }
+  /* a dimension line: ├──── value ────┤ */
+  .dim {
+    display: flex;
+    align-items: center;
+    font: 400 var(--t-caption) / 1 var(--lettering);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.03em;
+    color: var(--ink-3);
+    white-space: nowrap;
+  }
+  .dim::before,
+  .dim::after {
+    content: "";
+    flex: 1;
+    height: 9px;
+    background: linear-gradient(var(--line-strong), var(--line-strong)) center /
+      100% 1px no-repeat;
+  }
+  .dim::before {
+    border-left: 1px solid var(--line-strong);
+  }
+  .dim::after {
+    border-right: 1px solid var(--line-strong);
+  }
+  .dim-value {
+    margin-inline: 0.65rem;
+  }
+  /* no figure yet (or no script): the two halves meet as one line */
+  .dim-value:empty {
+    display: none;
+  }
+
+  /* ----- documents: notes and the privacy policy ----- */
+  .doc {
+    padding-block: clamp(2rem, 6vw, 4.5rem) 5rem;
+  }
+  .doc article,
+  .doc .intro {
+    max-width: 41rem;
+  }
+  .doc h1 {
+    font-size: clamp(2.25rem, 5vw, 3.6rem);
+    line-height: 1.04;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+  .doc .meta {
+    margin-top: 1.1rem;
+    font: 400 var(--t-caption) / 1.5 var(--lettering);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.02em;
+    color: var(--ink-3);
+  }
+  .doc .meta a {
+    color: inherit;
+  }
+  .doc .lead {
+    margin-top: 1.75rem;
+    font-size: var(--t-lead);
+    line-height: 1.5;
+    color: var(--ink);
+    text-wrap: pretty;
+  }
+  .doc h2 {
+    margin-top: 3rem;
+    padding-top: 1.4rem;
+    border-top: 1px solid var(--line);
+    font-size: 1.55rem;
+    font-weight: 500;
+    line-height: 1.22;
+    letter-spacing: -0.015em;
+  }
+  .doc h3 {
+    margin-top: 1.75rem;
+    font-size: 1.15rem;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+  .doc p,
+  .doc ul,
+  .doc ol,
+  .doc pre,
+  .doc table {
+    margin-top: 0.9rem;
+  }
+  .doc article p,
+  .doc article li {
+    color: var(--ink-2);
+    text-wrap: pretty;
+  }
+  .doc ul,
+  .doc ol {
+    padding-left: 1.2rem;
+  }
+  .doc li + li {
+    margin-top: 0.4rem;
+  }
+  .doc strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+  .doc a {
+    color: var(--accent);
+    overflow-wrap: anywhere;
+  }
+  .doc code {
+    font: 0.82em / 1 var(--mono);
+    color: var(--ink);
+    overflow-wrap: anywhere;
+  }
+  .doc pre {
+    padding: 1rem 1.15rem;
+    border: 1px solid var(--line-strong);
+    border-radius: 2px;
+    overflow-x: auto;
+    background: var(--fig-tint);
+    font: 0.8125rem / 1.6 var(--mono);
+    tab-size: 2;
+  }
+  .doc pre code {
+    font: inherit;
+    overflow-wrap: normal;
+  }
+  .doc .src {
+    margin-top: 0.45rem;
+    font: 400 var(--t-caption) / 1.4 var(--lettering);
+    letter-spacing: 0.02em;
+    color: var(--ink-3);
+  }
+  .doc .table {
+    overflow-x: auto;
+  }
+  .doc table {
+    width: 100%;
+    border-collapse: collapse;
+    font: 400 var(--t-label) / 1.45 var(--lettering);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.01em;
+  }
+  .doc th,
+  .doc td {
+    padding: 0.55rem 0.9rem 0.55rem 0;
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+    vertical-align: top;
+  }
+  .doc th {
+    border-bottom-color: var(--line-strong);
+    font-weight: 500;
+  }
+  .doc td {
+    color: var(--ink-2);
+  }
+  /* a boxed note, as in a manual */
+  .doc .callout {
+    margin-top: 1.5rem;
+    padding: 1.05rem 1.3rem;
+    border: 1px solid var(--line-strong);
+    border-radius: 2px;
+    color: var(--ink);
+  }
+  .doc .callout p {
+    margin: 0;
+    color: inherit;
+  }
+  .doc .next {
+    margin-top: 3rem;
+  }
+
+  /* ----- a list of notes: the home page section and /notes/ ----- */
+  .note-list {
+    list-style: none;
+    padding: 0;
+  }
+  .doc .note-list {
+    max-width: 52rem;
+    margin-top: 3rem;
+    padding: 0;
+    border-top: 1px solid var(--line-strong);
+  }
+  /* a row is a link, but it reads as a title and a summary, not as link text */
+  .doc .note-row {
+    color: inherit;
+  }
+  .note-list li + li {
+    margin-top: 0;
+  }
+  .note-row {
+    display: grid;
+    grid-template-columns: var(--meta) minmax(0, 1fr);
+    column-gap: 1.25rem;
+    padding-block: 1.4rem;
+    border-bottom: 1px solid var(--line);
+    text-decoration: none;
+  }
+  .note-row time {
+    padding-top: 0.4rem;
+    font: 400 var(--t-caption) / 1.3 var(--lettering);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.02em;
+    color: var(--ink-3);
+  }
+  .note-row h2,
+  .note-row h3 {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    font-size: var(--t-heading);
+    font-weight: 400;
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+    text-decoration: underline 1px transparent;
+    text-underline-offset: 0.2em;
+    transition: text-decoration-color var(--d-2);
+  }
+  .note-row:hover h2,
+  .note-row:hover h3 {
+    text-decoration-color: var(--accent);
+  }
+  .note-row p {
+    max-width: 58ch;
+    margin-top: 0.45rem;
+    font-size: var(--t-small);
+    color: var(--ink-2);
+    text-wrap: pretty;
+  }
+
+  /* entrances: the "from" state lives only in the keyframes, so a page
+     whose animations never run shows its final state */
+  @keyframes rise {
+    from {
+      transform: translateY(105%);
+    }
+  }
+  @keyframes settle {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+  }
+
+  @media (max-width: 760px) {
+    .note-row {
+      grid-template-columns: 1fr;
+      row-gap: 0.3rem;
+    }
+    .note-row time {
+      padding-top: 0;
+    }
+  }
+}
+
+/* Unlayered on purpose: an !important here outranks every normal rule above
+   and in each page's own layer. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}

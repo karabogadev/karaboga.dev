@@ -18,7 +18,7 @@
       content="index, follow, max-image-preview:large, max-snippet:-1"
     />
     <link rel="canonical" href="https://karaboga.dev/" />
-    <meta name="theme-color" id="theme-color" content="#0c0c0d" />
+    <meta name="theme-color" id="theme-color" content="#0d2038" />
 
     <!-- Open Graph -->
     <meta property="og:type" content="profile" />
@@ -74,13 +74,14 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/manifest.webmanifest" />
 
-    <!-- Fonts -->
+    <!-- Fonts: Newsreader is the voice, Sofia Sans the lettering -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Inter+Tight:wght@400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&family=Sofia+Sans+Semi+Condensed:wght@400..600&display=swap"
     />
+    <link rel="stylesheet" href="/site.css" />
 
     <script type="application/ld+json">
       {
@@ -108,7 +109,7 @@
               "@id": "https://karaboga.dev/#primaryimage"
             },
             "dateCreated": "2026-05-19",
-            "dateModified": "2026-10-10",
+            "dateModified": "2026-11-30",
             "inLanguage": "en"
           },
           {
@@ -197,7 +198,7 @@
               : "light";
         d.setAttribute("data-theme", theme);
         var meta = document.getElementById("theme-color");
-        if (meta) meta.content = theme === "dark" ? "#0c0c0d" : "#f6f6f3";
+        if (meta) meta.content = theme === "dark" ? "#0d2038" : "#f3f4f1";
 
         // URL wins over the stored choice so ?lang=tr links are shareable
         var param = new URLSearchParams(location.search).get("lang");
@@ -213,1109 +214,1082 @@
       })();
     </script>
 
+    <!-- page-only rules; tokens and everything shared live in /site.css -->
     <style>
-      *,
-      *::before,
-      *::after {
-        box-sizing: border-box;
-        margin: 0;
-      }
-      :root {
-        --sans:
-          "Inter Tight", -apple-system, BlinkMacSystemFont, "Segoe UI",
-          sans-serif;
-        --serif: "Instrument Serif", Georgia, "Times New Roman", serif;
-        --mono: ui-monospace, SFMono-Regular, Menlo, monospace;
-        --wrap: 80rem;
-        --pad: clamp(1.25rem, 4vw, 3rem);
-        --gutter: clamp(1rem, 2.5vw, 2rem);
-        --meta: 9rem;
-        --ease: cubic-bezier(0.16, 1, 0.3, 1);
-      }
-      [data-theme="light"] {
-        --bg: #f6f6f3;
-        --ink: #111113;
-        --ink-2: #55555b;
-        --ink-3: #6b6b72;
-        --line: #e0e0db;
-        --accent: #3659db;
-        --accent-ink: #3659db;
-        --header: rgba(246, 246, 243, 0.8);
-        --hover: rgba(17, 17, 19, 0.05);
-        --shadow: 0 40px 70px -30px rgba(17, 17, 19, 0.45);
-        color-scheme: light;
-      }
-      [data-theme="dark"] {
-        --bg: #0c0c0d;
-        --ink: #ededeb;
-        --ink-2: #a1a1a7;
-        --ink-3: #8a8a91;
-        --line: #242427;
-        --accent: #3659db;
-        --accent-ink: #8fa2ff;
-        --header: rgba(12, 12, 13, 0.78);
-        --hover: rgba(237, 237, 235, 0.07);
-        --shadow: 0 40px 70px -30px rgba(0, 0, 0, 0.9);
-        color-scheme: dark;
-      }
-      html {
-        -webkit-text-size-adjust: 100%;
-        scroll-behavior: smooth;
-        scroll-padding-top: 5.5rem;
-      }
-      body {
-        background: var(--bg);
-        color: var(--ink);
-        font: 400 1rem/1.6 var(--sans);
-        letter-spacing: -0.011em;
-        -webkit-font-smoothing: antialiased;
-        text-rendering: optimizeLegibility;
-      }
-      a {
-        color: inherit;
-        text-underline-offset: 0.2em;
-      }
-      button {
-        font: inherit;
-        letter-spacing: inherit;
-        color: inherit;
-        cursor: pointer;
-      }
-      button,
-      a {
-        -webkit-tap-highlight-color: transparent;
-      }
-      svg {
-        display: block;
-        flex-shrink: 0;
-      }
-      ::selection {
-        background: var(--accent);
-        color: #fff;
-      }
-      :focus-visible {
-        outline: 2px solid var(--accent-ink);
-        outline-offset: 4px;
-        border-radius: 4px;
-      }
-      /* the one serif voice: a single italic phrase per section */
-      .it {
-        font-family: var(--serif);
-        font-style: italic;
-        font-weight: 400;
-        font-size: 1.06em;
-        letter-spacing: -0.01em;
-      }
-      .wrap {
-        width: 100%;
-        max-width: var(--wrap);
-        padding-inline: var(--pad);
-        margin-inline: auto;
-      }
-      .skip {
-        position: fixed;
-        left: 1rem;
-        top: -5rem;
-        z-index: 30;
-        padding: 0.8rem 1rem;
-        background: var(--ink);
-        color: var(--bg);
-        border-radius: 0.5rem;
-      }
-      .skip:focus {
-        top: 1rem;
-      }
-
-      /* ---------- header ---------- */
-      .site-header {
-        position: sticky;
-        top: 0;
-        z-index: 20;
-        background: var(--header);
-        backdrop-filter: saturate(1.4) blur(14px);
-        -webkit-backdrop-filter: saturate(1.4) blur(14px);
-        border-bottom: 1px solid transparent;
-        transition: border-color 0.3s;
-      }
-      .site-header.is-scrolled {
-        border-color: var(--line);
-      }
-      .header-inner {
-        min-height: 4.25rem;
-        display: flex;
-        align-items: center;
-        gap: 2rem;
-      }
-      .brand {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.6rem;
-        min-height: 44px;
-        font-size: 0.95rem;
-        font-weight: 500;
-        letter-spacing: -0.02em;
-        text-decoration: none;
-        white-space: nowrap;
-      }
-      .brand img {
-        width: 22px;
-        height: 22px;
-        border-radius: 6px;
-      }
-      .site-nav {
-        display: flex;
-        gap: 1.75rem;
-        margin-left: auto;
-      }
-      .site-nav a {
-        position: relative;
-        display: flex;
-        align-items: center;
-        min-height: 44px;
-        font-size: 0.875rem;
-        color: var(--ink-2);
-        text-decoration: none;
-        transition: color 0.2s;
-      }
-      .site-nav a:hover,
-      .site-nav a[aria-current="location"] {
-        color: var(--ink);
-      }
-      .site-nav a[aria-current="location"]::before {
-        content: "";
-        position: absolute;
-        left: -0.7rem;
-        top: 50%;
-        width: 4px;
-        height: 4px;
-        margin-top: -2px;
-        border-radius: 50%;
-        background: var(--accent-ink);
-      }
-      .header-tools {
-        display: none;
-        align-items: center;
-        gap: 0.25rem;
-      }
-      .js .header-tools {
-        display: flex;
-      }
-      .lang {
-        display: flex;
-        align-items: center;
-      }
-      .lang button {
-        min-width: 44px;
-        min-height: 44px;
-        border: 0;
-        background: none;
-        font-size: 0.8rem;
-        font-weight: 500;
-        color: var(--ink-3);
-        transition: color 0.2s;
-      }
-      .lang button:hover,
-      .lang button[aria-pressed="true"] {
-        color: var(--ink);
-      }
-      .lang-sep {
-        width: 1px;
-        height: 12px;
-        background: var(--line);
-      }
-      .theme-btn {
-        width: 44px;
-        height: 44px;
-        border: 0;
-        border-radius: 50%;
-        display: grid;
-        place-items: center;
-        background: transparent;
-        color: var(--ink-2);
-        transition:
-          color 0.2s,
-          background 0.2s;
-      }
-      .theme-btn:hover {
-        color: var(--ink);
-        background: var(--hover);
-      }
-      .theme-btn svg {
-        grid-area: 1/1;
-        width: 17px;
-        height: 17px;
-      }
-      .icon-sun,
-      [data-theme="dark"] .icon-moon {
-        display: none;
-      }
-      [data-theme="dark"] .icon-sun {
-        display: block;
-      }
-
-      /* ---------- hero ---------- */
-      .hero {
-        padding-block: clamp(3rem, 9vh, 6.5rem) clamp(5rem, 13vh, 9rem);
-      }
-      .hero-meta {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        gap: 0.4rem 2.5rem;
-        margin-bottom: clamp(1.75rem, 5vh, 3rem);
-        font-size: 0.875rem;
-        color: var(--ink-2);
-      }
-      .hero-meta .status {
-        margin-left: auto;
-      }
-      .clock {
-        margin-left: 0.6rem;
-        color: var(--ink-3);
-        font-variant-numeric: tabular-nums;
-      }
-      .status {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.6rem;
-      }
-      .status::before {
-        content: "";
-        width: 6px;
-        height: 6px;
-        flex-shrink: 0;
-        border-radius: 50%;
-        background: #22a55f;
-        animation: breathe 2.8s ease-in-out infinite;
-      }
-      h1 {
-        font-size: clamp(3.4rem, 19vw, 12.5rem);
-        font-weight: 500;
-        line-height: 0.9;
-        letter-spacing: -0.055em;
-        margin-left: -0.06em;
-      }
-      /* each line rises out of its own mask; the padding keeps the ğ descender */
-      .line {
-        display: block;
-        overflow: hidden;
-        padding-bottom: 0.14em;
-        margin-bottom: -0.14em;
-      }
-      .line > span {
-        display: inline-block;
-        animation: rise 1.2s var(--ease) both;
-      }
-      .line + .line > span {
-        animation-delay: 0.08s;
-      }
-      .dot {
-        color: var(--accent);
-      }
-      .hero-foot {
-        display: grid;
-        grid-template-columns: repeat(12, minmax(0, 1fr));
-        column-gap: var(--gutter);
-        row-gap: 1.75rem;
-        align-items: start;
-        margin-top: clamp(2.5rem, 7vh, 4.5rem);
-      }
-      .hero-meta,
-      .hero-foot {
-        animation: settle 1s 0.35s var(--ease) both;
-      }
-      .hero-subtitle {
-        grid-column: 1 / 6;
-        font-size: clamp(1.4rem, 2.3vw, 2rem);
-        line-height: 1.15;
-        letter-spacing: -0.035em;
-        max-width: 17ch;
-        text-wrap: balance;
-      }
-      .hero-side {
-        grid-column: 8 / 13;
-      }
-      .lead {
-        max-width: 42ch;
-        color: var(--ink-2);
-        line-height: 1.65;
-        text-wrap: pretty;
-      }
-      .cta {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        gap: 0.5rem 1.75rem;
-        margin-top: 1.75rem;
-      }
-      .btn {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.6rem;
-        min-height: 48px;
-        padding: 0.75rem 1.35rem;
-        border-radius: 999px;
-        background: var(--ink);
-        color: var(--bg);
-        font-size: 0.9rem;
-        font-weight: 500;
-        text-decoration: none;
-        transition:
-          background 0.35s var(--ease),
-          color 0.35s var(--ease);
-      }
-      .btn:hover {
-        background: var(--accent);
-        color: #fff;
-      }
-      .btn svg,
-      .link svg {
-        width: 16px;
-        height: 16px;
-        transition: transform 0.35s var(--ease);
-      }
-      .btn:hover svg {
-        transform: translateX(3px);
-      }
-      .link {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.45rem;
-        min-height: 44px;
-        font-size: 0.9rem;
-        color: var(--ink-2);
-        text-decoration: none;
-        transition: color 0.2s;
-      }
-      .link:hover {
-        color: var(--ink);
-      }
-      .link:hover .arrow-down {
-        transform: translateY(2px);
-      }
-      .link:hover .arrow-out {
-        transform: translate(2px, -2px);
-      }
-
-      /* ---------- sections: a hairline, a label, then the content ---------- */
-      .section {
-        padding-bottom: clamp(5rem, 11vw, 9rem);
-      }
-      .grid {
-        display: grid;
-        grid-template-columns: repeat(12, minmax(0, 1fr));
-        column-gap: var(--gutter);
-        position: relative;
-        padding-top: 1.25rem;
-      }
-      /* the rule sits on the content edge, not across the wrap padding */
-      .grid::before {
-        content: "";
-        position: absolute;
-        top: 0;
-        inset-inline: var(--pad);
-        border-top: 1px solid var(--line);
-      }
-      .aside {
-        grid-column: 1 / 4;
-        align-self: start;
-        position: sticky;
-        top: 6rem;
-      }
-      .content {
-        grid-column: 4 / 13;
-        min-width: 0;
-      }
-      .aside h2,
-      .label {
-        font-size: 0.875rem;
-        font-weight: 500;
-        letter-spacing: -0.01em;
-      }
-      .aside p {
-        max-width: 24ch;
-        margin-top: 0.4rem;
-        font-size: 0.875rem;
-        color: var(--ink-3);
-        text-wrap: pretty;
-      }
-      .aside .link {
-        margin-top: 0.4rem;
-        font-size: 0.875rem;
-      }
-
-      /* ---------- work ---------- */
-      .work-list,
-      .xp-list {
-        list-style: none;
-        padding: 0;
-      }
-      .work-row {
-        display: grid;
-        grid-template-columns: 2.5rem minmax(0, 1fr) 10rem 3rem 1.25rem;
-        grid-template-areas: "idx body cat year arrow";
-        column-gap: 1.25rem;
-        align-items: baseline;
-        padding-block: 1.75rem;
-        border-bottom: 1px solid var(--line);
-        text-decoration: none;
-        transition: opacity 0.45s var(--ease);
-      }
-      .work-list li:first-child .work-row {
-        padding-top: 0;
-      }
-      .work-idx {
-        grid-area: idx;
-        font-size: 0.8rem;
-        color: var(--ink-3);
-        font-variant-numeric: tabular-nums;
-      }
-      .work-body {
-        grid-area: body;
-      }
-      .work-body h3 {
-        font-size: clamp(1.55rem, 2.9vw, 2.5rem);
-        font-weight: 500;
-        line-height: 1.1;
-        letter-spacing: -0.04em;
-        transition: transform 0.55s var(--ease);
-      }
-      .work-desc {
-        max-width: 48ch;
-        margin-top: 0.65rem;
-        color: var(--ink-2);
-        font-size: 0.95rem;
-        line-height: 1.6;
-        text-wrap: pretty;
-      }
-      .work-tech {
-        margin-top: 0.6rem;
-        color: var(--ink-3);
-        font-size: 0.8rem;
-      }
-      .work-cat,
-      .work-year {
-        font-size: 0.875rem;
-        color: var(--ink-2);
-      }
-      .work-cat {
-        grid-area: cat;
-      }
-      .work-year {
-        grid-area: year;
-        text-align: right;
-        font-variant-numeric: tabular-nums;
-      }
-      .work-arrow {
-        grid-area: arrow;
-        width: 18px;
-        height: 18px;
-        align-self: start;
-        margin-top: 0.55rem;
-        color: var(--ink-3);
-        transition:
-          transform 0.45s var(--ease),
-          color 0.2s;
-      }
-      .work-row:focus-visible .work-arrow {
-        color: var(--accent-ink);
-        transform: translate(2px, -2px);
-      }
-
-      /* cursor-following preview — pointer devices only */
-      .preview {
-        display: none;
-      }
-      @media (hover: hover) and (pointer: fine) {
-        .work-list:hover .work-row {
-          opacity: 0.32;
-        }
-        .work-list .work-row:hover {
-          opacity: 1;
-        }
-        .work-row:hover .work-body h3 {
-          transform: translateX(0.4rem);
-        }
-        .work-row:hover .work-idx,
-        .work-row:hover .work-arrow {
-          color: var(--accent-ink);
-        }
-        .work-row:hover .work-arrow {
-          transform: translate(2px, -2px);
-        }
-        .js .preview {
-          display: block;
-          position: fixed;
-          top: 0;
-          left: 0;
-          z-index: 15;
-          width: 18rem;
-          height: 13.5rem;
-          pointer-events: none;
-          visibility: hidden;
-          transition: visibility 0s 0.35s;
-        }
-        .preview.is-on {
-          visibility: visible;
-          transition-delay: 0s;
-        }
-      }
-      .preview-card {
-        position: relative;
-        width: 100%;
-        height: 100%;
-        overflow: hidden;
-        border-radius: 14px;
-        box-shadow: var(--shadow);
-        opacity: 0;
-        transform: scale(0.82);
-        transition:
-          opacity 0.3s,
-          transform 0.6s var(--ease);
-      }
-      .preview.is-on .preview-card {
-        opacity: 1;
-        transform: none;
-      }
-      .pv {
-        position: absolute;
-        inset: 0;
-        display: grid;
-        place-items: center;
-        opacity: 0;
-        transition: opacity 0.35s;
-      }
-      .preview[data-show="mirro"] .pv-mirro,
-      .preview[data-show="boilerplate"] .pv-code,
-      .preview[data-show="racer"] .pv-racer,
-      .preview[data-show="site"] .pv-site {
-        opacity: 1;
-      }
-      .pv-mirro {
-        background: #1b1830;
-      }
-      .pv-window {
-        position: relative;
-        width: 74%;
-        height: 64%;
-        display: grid;
-        place-items: center;
-        border: 1px solid #ffffff1f;
-        border-radius: 10px;
-        background: #24203c;
-      }
-      .pv-window i {
-        position: absolute;
-        top: 9px;
-        left: 10px;
-        width: 5px;
-        height: 5px;
-        border-radius: 50%;
-        background: #8b7bff;
-        box-shadow:
-          9px 0 #ffffff2e,
-          18px 0 #ffffff2e;
-      }
-      .pv-phone {
-        width: 42px;
-        height: 84px;
-        margin-top: 10px;
-        border: 2px solid #4c4675;
-        border-radius: 10px;
-        background: #7c6cf0;
-        box-shadow: 0 14px 28px #0000007a;
-      }
-      .pv-code {
-        background: #0f1630;
-        color: #c9d6ff;
-        font: 11px/1.75 var(--mono);
-        white-space: pre;
-      }
-      .pv-code b {
-        color: #8fa2ff;
-        font-weight: 400;
-      }
-      .pv-racer {
-        background: #16231e;
-      }
-      .road {
-        position: relative;
-        width: 96px;
-        height: 330px;
-        background: #2b3834;
-        border-inline: 3px solid #d7e2d4;
-        transform: rotate(20deg);
-      }
-      .road::before {
-        content: "";
-        position: absolute;
-        inset: 0 auto 0 50%;
-        width: 2px;
-        margin-left: -1px;
-        background: repeating-linear-gradient(
-          to bottom,
-          #a9b8b2 0 14px,
-          transparent 14px 28px
-        );
-      }
-      .car {
-        position: absolute;
-        width: 20px;
-        height: 36px;
-        border-radius: 5px;
-        background: #f3bc5a;
-        left: 58px;
-        top: 175px;
-      }
-      .car + .car {
-        left: 16px;
-        top: 105px;
-        background: #e8836f;
-      }
-      .pv-site {
-        background: #f6f6f3;
-        color: #111113;
-        place-items: start;
-        padding: 22px 24px;
-        font-family: var(--sans);
-      }
-      .pv-site small {
-        display: block;
-        font-size: 9px;
-        color: #6b6b72;
-      }
-      .pv-site strong {
-        display: block;
-        margin-top: 12px;
-        font-size: 44px;
-        font-weight: 500;
-        line-height: 0.9;
-        letter-spacing: -0.055em;
-      }
-      .pv-site strong span {
-        color: #3659db;
-      }
-      .pv-site em {
-        display: block;
-        margin-top: 16px;
-        font: italic 15px/1.1 var(--serif);
-      }
-
-      /* ---------- notes ---------- */
-      .notes-list {
-        list-style: none;
-        padding: 0;
-      }
-      .note {
-        display: grid;
-        grid-template-columns: var(--meta) minmax(0, 1fr);
-        column-gap: 1.25rem;
-        padding-block: 1.5rem;
-        border-bottom: 1px solid var(--line);
-        color: inherit;
-        text-decoration: none;
-      }
-      .notes-list li:first-child .note {
-        padding-top: 0;
-      }
-      .notes-list li:last-child .note {
-        border-bottom: 0;
-        padding-bottom: 0;
-      }
-      .note time {
-        padding-top: 0.3rem;
-        font-size: 0.875rem;
-        color: var(--ink-3);
-        font-variant-numeric: tabular-nums;
-      }
-      .note h3 {
-        font-size: clamp(1.25rem, 1.9vw, 1.55rem);
-        font-weight: 500;
-        line-height: 1.2;
-        letter-spacing: -0.03em;
-        text-wrap: balance;
-        transition: color 0.2s;
-      }
-      .note:hover h3 {
-        color: var(--accent-ink);
-      }
-      .note-desc {
-        max-width: 56ch;
-        margin-top: 0.5rem;
-        color: var(--ink-2);
-        font-size: 0.95rem;
-        text-wrap: pretty;
-      }
-
-      /* ---------- experience ---------- */
-      .xp {
-        display: grid;
-        grid-template-columns: var(--meta) minmax(0, 1fr);
-        column-gap: 1.25rem;
-        padding-block: 1.75rem;
-        border-bottom: 1px solid var(--line);
-      }
-      .xp:first-child {
-        padding-top: 0;
-      }
-      .xp:last-child {
-        border-bottom: 0;
-        padding-bottom: 0;
-      }
-      .xp-when {
-        display: flex;
-        align-self: start;
-        align-items: center;
-        gap: 0.55rem;
-        padding-top: 0.3rem;
-        font-size: 0.875rem;
-        color: var(--ink-3);
-        font-variant-numeric: tabular-nums;
-      }
-      .xp:first-child .xp-when::before {
-        content: "";
-        width: 5px;
-        height: 5px;
-        border-radius: 50%;
-        background: var(--accent-ink);
-      }
-      .xp h3 {
-        font-size: clamp(1.25rem, 1.9vw, 1.55rem);
-        font-weight: 500;
-        line-height: 1.2;
-        letter-spacing: -0.03em;
-      }
-      .xp-role {
-        margin-top: 0.2rem;
-        font-size: 0.9rem;
-        color: var(--ink-2);
-      }
-      .xp-desc {
-        max-width: 60ch;
-        margin-top: 0.8rem;
-        color: var(--ink-2);
-        font-size: 0.95rem;
-        line-height: 1.65;
-        text-wrap: pretty;
-      }
-
-      /* ---------- about + stack ---------- */
-      .statement {
-        max-width: 25ch;
-        font-size: clamp(1.65rem, 3.4vw, 2.85rem);
-        line-height: 1.16;
-        letter-spacing: -0.035em;
-        text-wrap: pretty;
-      }
-      .about-notes {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 1.5rem var(--gutter);
-        margin-top: clamp(2.5rem, 5vw, 4rem);
-      }
-      .about-notes p {
-        max-width: 44ch;
-        color: var(--ink-2);
-        font-size: 0.95rem;
-        line-height: 1.7;
-        text-wrap: pretty;
-      }
-      .stack-group {
-        display: grid;
-        grid-template-columns: var(--meta) minmax(0, 1fr);
-        column-gap: 1.25rem;
-        padding-block: 1.05rem;
-        border-bottom: 1px solid var(--line);
-      }
-      .stack-group:first-child {
-        padding-top: 0;
-      }
-      .stack-group:last-child {
-        border-bottom: 0;
-      }
-      .stack dt {
-        padding-top: 0.1rem;
-        font-size: 0.875rem;
-        color: var(--ink-3);
-      }
-      .stack dd {
-        margin: 0;
-        font-size: 1.05rem;
-        letter-spacing: -0.015em;
-      }
-
-      /* ---------- contact ---------- */
-      .contact-title {
-        font-size: clamp(2.6rem, 7.4vw, 6.5rem);
-        font-weight: 500;
-        line-height: 0.98;
-        letter-spacing: -0.05em;
-        text-wrap: balance;
-      }
-      .contact-title .it {
-        letter-spacing: -0.02em;
-      }
-      .contact-desc {
-        max-width: 40ch;
-        margin-top: 1.25rem;
-        color: var(--ink-2);
-      }
-      .email-main {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        gap: 0.75rem 1.25rem;
-        margin-top: clamp(2.5rem, 6vw, 4rem);
-      }
-      .email-link {
-        font-size: clamp(1.5rem, 5vw, 4rem);
-        font-weight: 500;
-        line-height: 1.1;
-        letter-spacing: -0.045em;
-        text-decoration: underline;
-        text-decoration-thickness: 1px;
-        text-decoration-color: var(--line);
-        text-underline-offset: 0.14em;
-        overflow-wrap: anywhere;
-        transition: text-decoration-color 0.35s;
-      }
-      .email-link:hover {
-        text-decoration-color: var(--accent-ink);
-      }
-      .copy-btn {
-        display: none;
-        align-items: center;
-        justify-content: center;
-        gap: 0.45rem;
-        min-height: 44px;
-        min-width: 44px;
-        padding: 0.5rem 1rem;
-        border: 1px solid var(--line);
-        border-radius: 999px;
-        background: transparent;
-        font-size: 0.85rem;
-        color: var(--ink-2);
-        transition:
-          color 0.2s,
-          border-color 0.2s;
-      }
-      .js .copy-btn {
-        display: inline-flex;
-      }
-      .copy-btn:hover {
-        color: var(--ink);
-        border-color: var(--ink-3);
-      }
-      .copy-btn svg {
-        width: 15px;
-        height: 15px;
-      }
-      .email-alt {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        gap: 0 0.5rem;
-        margin-top: 1.5rem;
-        color: var(--ink-2);
-        font-size: 0.95rem;
-      }
-      .email-alt a {
-        color: var(--ink);
-        overflow-wrap: anywhere;
-      }
-      .email-alt .copy-btn {
-        border: 0;
-        padding: 0;
-      }
-      .copy-status {
-        min-height: 1.5rem;
-        margin-top: 0.75rem;
-        font-size: 0.85rem;
-        color: var(--ink-2);
-      }
-
-      /* ---------- footer ---------- */
-      .footer-inner {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: space-between;
-        align-items: center;
-        gap: 0.5rem 1.5rem;
-        padding-block: 1.25rem 1.75rem;
-        border-top: 1px solid var(--line);
-      }
-      .footer-note {
-        color: var(--ink-3);
-        font-size: 0.825rem;
-      }
-      .footer-links {
-        display: flex;
-        flex-wrap: wrap;
-        column-gap: 1.5rem;
-      }
-      .footer-links a {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.3rem;
-        min-height: 44px;
-        font-size: 0.825rem;
-        color: var(--ink-2);
-        text-decoration: none;
-        transition: color 0.2s;
-      }
-      .footer-links a:hover {
-        color: var(--ink);
-      }
-      .footer-links svg {
-        width: 13px;
-        height: 13px;
-      }
-
-      /* ---------- motion ---------- */
-      @keyframes rise {
-        from {
-          transform: translateY(105%);
-        }
-        to {
-          transform: none;
-        }
-      }
-      @keyframes settle {
-        from {
-          opacity: 0;
-          transform: translateY(10px);
-        }
-        to {
-          opacity: 1;
-          transform: none;
-        }
-      }
-      @keyframes breathe {
-        50% {
-          opacity: 0.35;
-        }
-      }
-
-      /* ---------- responsive ---------- */
-      @media (max-width: 1000px) {
-        .header-inner,
-        .site-nav {
-          gap: 1.25rem;
-        }
-        .hero-subtitle {
-          grid-column: 1 / 7;
-        }
-        .hero-side {
-          grid-column: 7 / 13;
-        }
-        .work-row {
-          grid-template-columns: 2rem minmax(0, 1fr) 8rem 2.75rem 1.25rem;
-          column-gap: 1rem;
-        }
-      }
-      @media (max-width: 760px) {
-        :root {
-          --meta: 1fr;
-        }
+      @layer page {
         html {
-          scroll-padding-top: 7.5rem;
+          scroll-behavior: smooth;
+          scroll-padding-top: 5.5rem;
         }
-        .header-inner {
-          flex-wrap: wrap;
-          gap: 0 1rem;
-          padding-top: 0.4rem;
-          min-height: 0;
+        .site-header {
+          position: sticky;
+          top: 0;
         }
-        .header-tools {
-          margin-left: auto;
+        /* the 12-column grid, wherever a row is laid out on it */
+        .hero-grid,
+        .grid,
+        .work-head,
+        .plate,
+        .grid-overlay .wrap {
+          display: grid;
+          grid-template-columns: repeat(12, minmax(0, 1fr));
+          column-gap: var(--gutter);
         }
-        .site-nav {
-          order: 3;
-          width: 100%;
-          justify-content: space-between;
-          margin: 0;
-          gap: 0.5rem;
-        }
-        .site-nav a[aria-current="location"]::before {
-          left: auto;
-          top: auto;
-          bottom: 6px;
-          right: 50%;
-          margin: 0 -2px 0 0;
-        }
-        .hero-meta .status {
-          margin-left: 0;
-        }
-        .hero-meta {
-          flex-direction: column;
-          align-items: start;
-        }
-        .hero-subtitle,
-        .hero-side {
-          grid-column: 1 / -1;
-        }
-        .grid {
-          display: block;
-        }
-        .aside {
-          position: static;
-          margin-bottom: 2.25rem;
-        }
-        .aside p {
-          max-width: 44ch;
-        }
-        .work-row {
-          grid-template-columns: 1.75rem minmax(0, 1fr) auto;
-          grid-template-areas:
-            "idx cat year"
-            "idx body body";
-          row-gap: 0.5rem;
-          column-gap: 0.75rem;
-          padding-block: 1.5rem;
-        }
-        .work-arrow {
+        /* controls that only work with JavaScript are not shown without it */
+        html:not(.js) :is(.header-tools, .copy-btn, .grid-btn) {
           display: none;
         }
-        .work-body h3 {
-          font-size: 1.65rem;
+        /* shared <defs> for the figures: never display:none, or the
+           patterns stop resolving */
+        .sprite {
+          position: absolute;
+          width: 0;
+          height: 0;
+          overflow: hidden;
         }
-        .work-cat,
-        .work-year {
-          font-size: 0.8rem;
+        .sprite #hatch path {
+          stroke: var(--fig-soft);
+          stroke-width: 1;
         }
-        .xp,
-        .note,
-        .stack-group {
-          grid-template-columns: 1fr;
-          row-gap: 0.35rem;
+        .sprite #hatch-s path {
+          stroke: var(--fig-soft);
+          stroke-width: 0.32;
         }
-        .xp-when,
-        .note time {
-          padding-top: 0;
+
+        /* ---------- header tools ---------- */
+        .header-tools {
+          display: flex;
+          align-items: center;
+          gap: 0.25rem;
         }
-        .about-notes {
-          grid-template-columns: 1fr;
+        .lang {
+          display: flex;
+          align-items: center;
         }
-        .footer-inner {
-          flex-direction: column;
+        .lang button {
+          min-width: 44px;
+          min-height: 44px;
+          border: 0;
+          background: none;
+          font-size: var(--t-caption);
+          font-weight: 500;
+          letter-spacing: 0.05em;
+          color: var(--ink-3);
+          transition: color var(--d-1);
+        }
+        .lang button:hover,
+        .lang button[aria-pressed="true"] {
+          color: var(--ink);
+        }
+        .lang-sep {
+          width: 1px;
+          height: 12px;
+          background: var(--line-strong);
+        }
+        .theme-btn {
+          width: 44px;
+          height: 44px;
+          border: 0;
+          display: grid;
+          place-items: center;
+          background: transparent;
+          color: var(--ink-2);
+          transition: color var(--d-1);
+        }
+        .theme-btn:hover {
+          color: var(--ink);
+        }
+        .theme-btn svg {
+          grid-area: 1/1;
+          width: 17px;
+          height: 17px;
+        }
+        .icon-sun,
+        [data-theme="dark"] .icon-moon {
+          display: none;
+        }
+        [data-theme="dark"] .icon-sun {
+          display: block;
+        }
+
+        /* ---------- text links ---------- */
+        .link {
+          display: inline-flex;
+          align-items: center;
+          gap: 0.4rem;
+          min-height: 44px;
+          font: 400 var(--t-label) / 1 var(--lettering);
+          letter-spacing: 0.01em;
+          color: var(--ink-2);
+          text-decoration: underline;
+          text-decoration-color: var(--line-strong);
+          text-underline-offset: 0.32em;
+          transition:
+            color var(--d-1),
+            text-decoration-color var(--d-1);
+        }
+        .link:hover {
+          color: var(--ink);
+          text-decoration-color: var(--accent);
+        }
+        .link svg {
+          width: 13px;
+          height: 13px;
+        }
+
+        /* ---------- hero ---------- */
+        .hero {
+          padding-bottom: clamp(4.5rem, 11vh, 8rem);
+        }
+        .hero-grid {
           align-items: start;
         }
-      }
-      @media (prefers-reduced-motion: reduce) {
-        html {
-          scroll-behavior: auto;
+        /* the sheet's title strip: role, place and time, availability */
+        .hero-meta {
+          grid-column: 1 / -1;
+          display: flex;
+          margin-bottom: clamp(2.25rem, 7vh, 4.25rem);
+          border-bottom: 1px solid var(--line);
+          font: 400 var(--t-label) / 1.3 var(--lettering);
+          letter-spacing: 0.01em;
+          color: var(--ink-2);
+          animation: settle 1s 0.35s var(--ease) backwards;
         }
-        *,
-        *::before,
-        *::after {
-          animation: none !important;
-          transition: none !important;
+        .hero-meta > p {
+          padding: 0.85rem 1.5rem;
+          border-right: 1px solid var(--line);
+        }
+        .hero-meta > p:first-child {
+          padding-left: 0;
+        }
+        .hero-meta > .status {
+          margin-left: auto;
+          padding-right: 0;
+          border-right: 0;
+          border-left: 1px solid var(--line);
+        }
+        .clock {
+          margin-left: 0.6rem;
+          color: var(--ink-3);
+          font-variant-numeric: tabular-nums;
+        }
+        .status {
+          display: flex;
+          align-items: center;
+          gap: 0.6rem;
+        }
+        .status::before {
+          content: "";
+          width: 6px;
+          height: 6px;
+          flex-shrink: 0;
+          border-radius: 50%;
+          background: var(--ok);
+          animation: breathe 2.8s ease-in-out infinite;
+        }
+        /* shrink-wraps the name, so the dimension line under it is exactly
+           as wide as the name is set */
+        .hero-name {
+          grid-column: 1 / 9;
+          width: fit-content;
+          max-width: 100%;
+        }
+        h1 {
+          font-size: var(--t-name);
+          line-height: 0.92;
+          letter-spacing: -0.035em;
+          margin-left: -0.035em;
+        }
+        /* each line rises out of its own mask; the padding keeps the overshoot
+           of the C and the ğ descender inside it */
+        .line {
+          display: block;
+          overflow: hidden;
+          padding-block: 0.1em 0.17em;
+          margin-block: -0.1em -0.17em;
+        }
+        .line > span {
+          display: inline-block;
+          animation: rise 1.2s var(--ease) backwards;
+        }
+        .line + .line > span {
+          animation-delay: 0.08s;
+        }
+        .hero-name .dim {
+          margin-top: clamp(0.9rem, 1.7vw, 1.5rem);
+          transform-origin: left center;
+          animation: extend 0.9s 0.85s var(--ease) backwards;
+        }
+        .hero-foot {
+          grid-column: 1 / 9;
+          display: grid;
+          grid-template-columns: repeat(8, minmax(0, 1fr));
+          column-gap: var(--gutter);
+          margin-top: clamp(2.25rem, 6vh, 4rem);
+          animation: settle 1s 0.45s var(--ease) backwards;
+        }
+        .hero-subtitle {
+          grid-column: 1 / 5;
+          max-width: 15ch;
+          font-size: clamp(1.45rem, 2.1vw, 1.85rem);
+          line-height: 1.16;
+          letter-spacing: -0.02em;
+          text-wrap: balance;
+        }
+        .hero-subtitle em,
+        .contact-title em {
+          font-style: normal;
+        }
+        .hero-side {
+          grid-column: 5 / 9;
+        }
+        .lead {
+          max-width: 40ch;
+          color: var(--ink-2);
+          line-height: 1.55;
+          text-wrap: pretty;
+        }
+        .cta {
+          display: flex;
+          flex-wrap: wrap;
+          align-items: center;
+          gap: 0.5rem 1.6rem;
+          margin-top: 1.6rem;
+        }
+        /* the frontispiece */
+        .hero-fig {
+          grid-column: 9 / 13;
+          grid-row: 2 / span 2;
+          container-type: inline-size;
+        }
+        .hero-fig figcaption {
+          max-width: 34ch;
+          margin-top: 0.9rem;
+          font: 400 var(--t-caption) / 1.45 var(--lettering);
+          letter-spacing: 0.02em;
+          color: var(--ink-3);
+        }
+
+        /* ---------- sections: a rule, a title in the margin, the content ---------- */
+        .section {
+          padding-bottom: var(--section);
+        }
+        .grid {
+          position: relative;
+          padding-top: 1.6rem;
+        }
+        /* the rule sits on the content edge, not across the wrap padding */
+        .grid::before {
+          content: "";
+          position: absolute;
+          top: 0;
+          inset-inline: var(--pad);
+          border-top: 1px solid var(--line-strong);
+        }
+        .aside {
+          grid-column: 1 / 4;
+          align-self: start;
+          position: sticky;
+          top: 6rem;
+        }
+        .content {
+          grid-column: 4 / 13;
+          min-width: 0;
+        }
+        .aside h2,
+        .aside .label,
+        .work-head h2 {
+          font-size: var(--t-title);
+          line-height: 1.1;
+          letter-spacing: -0.02em;
+        }
+        .aside p:not(.label),
+        .work-head p {
+          max-width: 27ch;
+          margin-top: 0.7rem;
+          font-size: var(--t-small);
+          line-height: 1.5;
+          color: var(--ink-2);
+          text-wrap: pretty;
+        }
+        .aside .link {
+          margin-top: 0.5rem;
+        }
+
+        /* ---------- work: four plates ---------- */
+        .work-head {
+          grid-column: 1 / -1;
+          align-items: end;
+        }
+        .work-head h2 {
+          grid-column: 1 / 4;
+        }
+        .work-head p {
+          grid-column: 4 / 10;
+          max-width: 44ch;
+          margin-top: 0;
+        }
+        .work-head .link {
+          grid-column: 10 / 13;
+          justify-self: end;
+        }
+        .plates {
+          grid-column: 1 / -1;
+          list-style: none;
+          padding: 0;
+        }
+        .plate {
+          position: relative;
+          align-items: end;
+          padding-block: clamp(1.75rem, 3.2vw, 2.75rem);
+          border-bottom: 1px solid var(--line);
+        }
+        .plate:last-child {
+          border-bottom: 0;
+          padding-bottom: 0;
+        }
+        /* a sheet: a faint ground and four corner marks, no box */
+        .plate-fig {
+          --c: var(--line-strong);
+          --l: 14px;
+          grid-column: 1 / 9;
+          container-type: inline-size;
+          background:
+            linear-gradient(var(--c), var(--c)) top left / var(--l) 1px
+              no-repeat,
+            linear-gradient(var(--c), var(--c)) top left / 1px var(--l)
+              no-repeat,
+            linear-gradient(var(--c), var(--c)) top right / var(--l) 1px
+              no-repeat,
+            linear-gradient(var(--c), var(--c)) top right / 1px var(--l)
+              no-repeat,
+            linear-gradient(var(--c), var(--c)) bottom left / var(--l) 1px
+              no-repeat,
+            linear-gradient(var(--c), var(--c)) bottom left / 1px var(--l)
+              no-repeat,
+            linear-gradient(var(--c), var(--c)) bottom right / var(--l) 1px
+              no-repeat,
+            linear-gradient(var(--c), var(--c)) bottom right / 1px var(--l)
+              no-repeat,
+            var(--fig-tint);
+        }
+        .plate-cap {
+          grid-column: 9 / 13;
+        }
+        .plate-no {
+          font: 400 var(--t-caption) / 1 var(--lettering);
+          font-variant-numeric: tabular-nums;
+          letter-spacing: 0.04em;
+          color: var(--ink-3);
+        }
+        .plate h3 {
+          margin-top: 0.55rem;
+          font-size: var(--t-title);
+          line-height: 1.1;
+          letter-spacing: -0.02em;
+        }
+        .plate h3 a {
+          outline: 0;
+          text-decoration: underline 1px transparent;
+          text-underline-offset: 0.16em;
+          transition: text-decoration-color var(--d-2);
+        }
+        /* the title is the link; this stretches it over the whole plate */
+        .plate h3 a::after {
+          content: "";
+          position: absolute;
+          inset: 0;
+        }
+        .plate h3 a:focus-visible::after {
+          outline: 2px solid var(--accent);
+          outline-offset: 4px;
+          border-radius: 2px;
+        }
+        .plate-desc {
+          margin-top: 0.7rem;
+          font-size: var(--t-small);
+          line-height: 1.55;
+          color: var(--ink-2);
+          text-wrap: pretty;
+        }
+        /* a drawing's title block: field, value */
+        .tb {
+          margin-top: 1.15rem;
+          border-top: 1px solid var(--line-strong);
+          font: 400 var(--t-caption) / 1.35 var(--lettering);
+          letter-spacing: 0.02em;
+        }
+        .tb > div {
+          display: grid;
+          grid-template-columns: 5.75rem minmax(0, 1fr);
+          column-gap: 0.75rem;
+          padding-block: 0.45rem;
+          border-bottom: 1px solid var(--line);
+        }
+        .tb dt {
+          color: var(--ink-3);
+        }
+        .plate-link {
+          display: inline-flex;
+          align-items: center;
+          gap: 0.35rem;
+          margin-top: 0.95rem;
+          font: 500 var(--t-caption) / 1 var(--lettering);
+          letter-spacing: 0.03em;
+          color: var(--ink-2);
+          transition: color var(--d-1);
+        }
+        .plate-link svg {
+          width: 12px;
+          height: 12px;
+          transition: transform var(--d-2) var(--ease);
+        }
+        @media (hover: hover) and (pointer: fine) {
+          .plate:hover h3 a {
+            text-decoration-color: var(--accent);
+          }
+          .plate:hover .plate-link {
+            color: var(--ink);
+          }
+          .plate:hover .plate-link svg {
+            transform: translate(2px, -2px);
+          }
+        }
+
+        /* ---------- figures: one set of drawing conventions ----------
+           o object line · b bold · h hairline · d dashed (frame) ·
+           c centreline · f solid · ft tint · hatch section */
+        .fig {
+          display: block;
+          width: 100%;
+          height: auto;
+          font-family: var(--lettering);
+        }
+        .fig .o {
+          fill: none;
+          stroke: var(--fig);
+          stroke-width: 1.5;
+          stroke-linejoin: round;
+        }
+        .fig .b {
+          stroke-width: 2.25;
+        }
+        .fig .h {
+          fill: none;
+          stroke: var(--fig-soft);
+          stroke-width: 1;
+        }
+        .fig .d {
+          stroke-dasharray: 5 4;
+        }
+        .fig .c {
+          stroke-dasharray: 14 4 2 4;
+        }
+        .fig .f {
+          fill: var(--fig);
+          stroke: none;
+        }
+        .fig .ft {
+          fill: var(--fig-tint);
+        }
+        .fig .fred {
+          fill: var(--red);
+        }
+        .fig .hatch {
+          fill: url(#hatch);
+          stroke: none;
+        }
+        .fig .node {
+          fill: var(--ground);
+          stroke: var(--fig);
+          stroke-width: 1.5;
+        }
+        .fig .lane {
+          fill: none;
+          stroke: var(--fig-soft);
+          stroke-width: 1.5;
+          stroke-dasharray: 22 18;
+        }
+        /* a signal that only runs while the plate is hovered or focused */
+        .fig .flow {
+          fill: none;
+          stroke: var(--fig);
+          stroke-width: 2;
+          stroke-dasharray: 3 9;
+          opacity: 0;
+        }
+        .fig text {
+          fill: var(--ink-2);
+          stroke: none;
+          font-size: 14px;
+          letter-spacing: 0.05em;
+        }
+        .fig .t-q {
+          fill: var(--ink-3);
+        }
+        .fig text.fig-name {
+          fill: var(--ink);
+          font-family: var(--serif);
+          font-size: 46px;
+          letter-spacing: -0.03em;
+        }
+        /* labels are set in the figure's own units, so they would shrink with
+           it: step them up as the sheet narrows and drop the fine print */
+        @container (max-width: 620px) {
+          .fig text {
+            font-size: 17px;
+          }
+        }
+        @container (max-width: 480px) {
+          .fig text {
+            font-size: 21px;
+          }
+          .fig:not(.mark) .detail {
+            display: none;
+          }
+        }
+        @container (max-width: 380px) {
+          .fig text {
+            font-size: 26px;
+          }
+        }
+        /* the mark is drawn in the favicon's own 100-unit square */
+        .fig.mark {
+          overflow: visible;
+        }
+        .fig.mark .o {
+          stroke-width: 0.62;
+        }
+        .fig.mark .h {
+          stroke-width: 0.3;
+        }
+        .fig.mark .d {
+          stroke-dasharray: 1.7 1.5;
+        }
+        .fig.mark .c {
+          stroke-dasharray: 5 1.5 0.8 1.5;
+        }
+        .fig.mark .hatch {
+          fill: url(#hatch-s);
+        }
+        .fig.mark .node {
+          stroke-width: 0.42;
+        }
+        .fig.mark text {
+          font-size: 4.6px;
+          letter-spacing: 0.04em;
+        }
+        @container (max-width: 300px) {
+          .fig.mark text {
+            font-size: 6.4px;
+          }
+          .fig.mark .detail {
+            display: none;
+          }
+        }
+        .i1 {
+          --i: 1;
+        }
+        .i2 {
+          --i: 2;
+        }
+        .i3 {
+          --i: 3;
+        }
+        .i4 {
+          --i: 4;
+        }
+        .i5 {
+          --i: 5;
+        }
+        .i6 {
+          --i: 6;
+        }
+        .i7 {
+          --i: 7;
+        }
+        .i8 {
+          --i: 8;
+        }
+        .i9 {
+          --i: 9;
+        }
+        .i10 {
+          --i: 10;
+        }
+        .i11 {
+          --i: 11;
+        }
+
+        /* ---------- experience ---------- */
+        .xp-list {
+          list-style: none;
+          padding: 0;
+        }
+        .xp {
+          display: grid;
+          grid-template-columns: var(--meta) minmax(0, 1fr);
+          column-gap: 1.25rem;
+          padding-block: 1.75rem;
+          border-bottom: 1px solid var(--line);
+        }
+        .xp:first-child {
+          padding-top: 0;
+        }
+        .xp:last-child {
+          border-bottom: 0;
+          padding-bottom: 0;
+        }
+        /* one cell per year, 2021 to 2026. Every row's strip is the same
+           width, so down the page they read as one schedule */
+        .yrs {
+          position: relative;
+          display: grid;
+          grid-template-columns: repeat(6, 1fr);
+          gap: 3px;
+          width: 6.9rem;
+          margin-top: 0.55rem;
+        }
+        .yrs i {
+          height: 9px;
+          border: 1px solid var(--line-strong);
+        }
+        .yrs .on {
+          border-color: var(--fig);
+          background: var(--fig);
+        }
+        .yrs .now {
+          border-color: var(--red);
+          background: var(--red);
+        }
+        .xp:first-child .yrs {
+          margin-top: 1.45rem;
+        }
+        .xp:first-child .yrs::before,
+        .xp:first-child .yrs::after {
+          position: absolute;
+          bottom: calc(100% + 0.4rem);
+          font: 400 0.75rem/1 var(--lettering);
+          font-variant-numeric: tabular-nums;
+          letter-spacing: 0.04em;
+          color: var(--ink-3);
+        }
+        .xp:first-child .yrs::before {
+          content: "2021";
+          left: 0;
+        }
+        .xp:first-child .yrs::after {
+          content: "2026";
+          right: 0;
+        }
+        .xp-when {
+          margin-top: 0.6rem;
+          font: 400 var(--t-caption) / 1.3 var(--lettering);
+          font-variant-numeric: tabular-nums;
+          letter-spacing: 0.02em;
+          color: var(--ink-3);
+        }
+        .xp h3 {
+          font-size: var(--t-heading);
+          line-height: 1.2;
+          letter-spacing: -0.015em;
+        }
+        .xp-role {
+          margin-top: 0.3rem;
+          font: 400 var(--t-label) / 1.3 var(--lettering);
+          letter-spacing: 0.01em;
+          color: var(--ink-2);
+        }
+        .xp-desc {
+          max-width: 60ch;
+          margin-top: 0.8rem;
+          font-size: var(--t-small);
+          line-height: 1.6;
+          color: var(--ink-2);
+          text-wrap: pretty;
+        }
+
+        /* ---------- about + stack ---------- */
+        .statement {
+          max-width: 24ch;
+          font-size: var(--t-statement);
+          line-height: 1.16;
+          letter-spacing: -0.022em;
+          text-wrap: pretty;
+        }
+        .about-notes {
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 1.5rem var(--gutter);
+          margin-top: clamp(2.25rem, 4.5vw, 3.5rem);
+        }
+        .about-notes p {
+          max-width: 42ch;
+          font-size: var(--t-small);
+          line-height: 1.65;
+          color: var(--ink-2);
+          text-wrap: pretty;
+        }
+        /* a parts list */
+        .stack {
+          font-family: var(--lettering);
+          letter-spacing: 0.01em;
+        }
+        .stack-group {
+          display: grid;
+          grid-template-columns: var(--meta) minmax(0, 1fr);
+          column-gap: 1.25rem;
+          padding-block: 0.95rem;
+          border-bottom: 1px solid var(--line);
+        }
+        .stack-group:first-child {
+          padding-top: 0;
+        }
+        .stack-group:last-child {
+          border-bottom: 0;
+        }
+        .stack dt {
+          padding-top: 0.2rem;
+          font-size: var(--t-caption);
+          letter-spacing: 0.02em;
+          color: var(--ink-3);
+        }
+        .stack dd {
+          font-size: 1.0625rem;
+        }
+
+        /* ---------- contact ---------- */
+        .contact-title {
+          font-size: var(--t-display);
+          line-height: 1;
+          letter-spacing: -0.03em;
+          text-wrap: balance;
+        }
+        .contact-desc {
+          max-width: 40ch;
+          margin-top: 1.25rem;
+          color: var(--ink-2);
+        }
+        .email-main {
+          display: flex;
+          flex-wrap: wrap;
+          align-items: center;
+          gap: 0.75rem 1.25rem;
+          margin-top: clamp(2.25rem, 5vw, 3.5rem);
+        }
+        .email-link {
+          font: 400 clamp(1.6rem, 4.6vw, 3.5rem) / 1.1 var(--lettering);
+          text-decoration: underline 1px var(--line-strong);
+          text-underline-offset: 0.16em;
+          overflow-wrap: anywhere;
+          transition: text-decoration-color var(--d-2);
+        }
+        .email-link:hover {
+          text-decoration-color: var(--accent);
+        }
+        .copy-btn {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          gap: 0.45rem;
+          min-height: 44px;
+          min-width: 44px;
+          padding: 0.5rem 0.95rem;
+          border: 1px solid var(--line-strong);
+          border-radius: 2px;
+          background: transparent;
+          font: 400 var(--t-caption) / 1 var(--lettering);
+          letter-spacing: 0.02em;
+          color: var(--ink-2);
+          transition:
+            color var(--d-1),
+            border-color var(--d-1);
+        }
+        .copy-btn:hover {
+          color: var(--ink);
+          border-color: var(--ink-2);
+        }
+        .copy-btn svg {
+          width: 15px;
+          height: 15px;
+        }
+        /* the copy icon becomes a tick while the address is on the clipboard */
+        .copy-btn.is-copied {
+          color: var(--ink);
+          border-color: var(--ok);
+        }
+        .copy-btn.is-copied svg {
+          display: none;
+        }
+        .copy-btn.is-copied::before {
+          content: "";
+          width: 15px;
+          height: 15px;
+          background: var(--ok);
+          -webkit-mask: var(--tick) center / contain no-repeat;
+          mask: var(--tick) center / contain no-repeat;
+          --tick: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.5 4.5 4.5L19 7.5'/%3E%3C/svg%3E");
+        }
+        .email-alt {
+          display: flex;
+          flex-wrap: wrap;
+          align-items: center;
+          gap: 0 0.5rem;
+          margin-top: 1.4rem;
+          font: 400 var(--t-label) / 1.4 var(--lettering);
+          letter-spacing: 0.01em;
+          color: var(--ink-2);
+        }
+        .email-alt a {
+          color: var(--ink);
+          overflow-wrap: anywhere;
+        }
+        .email-alt .copy-btn {
+          border: 0;
+          padding: 0;
+        }
+        .copy-status {
+          min-height: 1.5rem;
+          margin-top: 0.75rem;
+          font: 400 var(--t-caption) / 1.5 var(--lettering);
+          letter-spacing: 0.02em;
+          color: var(--ink-2);
+        }
+
+        /* ---------- the grid, on request ---------- */
+        .grid-overlay {
+          position: fixed;
+          inset: 0;
+          z-index: var(--z-overlay);
+          pointer-events: none;
+        }
+        .grid-overlay .wrap {
+          height: 100%;
+        }
+        .grid-overlay i {
+          position: relative;
+          border-inline: 1px solid var(--red);
+          opacity: 0.5;
+        }
+        .grid-overlay i::after {
+          content: "";
+          position: absolute;
+          inset: 0;
+          background: var(--red);
+          opacity: 0.14;
+        }
+
+        /* ---------- motion ----------
+           Every entrance keeps its "from" state inside the keyframes and
+           fills backwards only: when an animation does not run, the element
+           is simply in its final state. */
+        @keyframes draw {
+          from {
+            stroke-dasharray: 1;
+            stroke-dashoffset: 1;
+          }
+          to {
+            stroke-dasharray: 1;
+            stroke-dashoffset: 0;
+          }
+        }
+        @keyframes fade {
+          from {
+            opacity: 0;
+          }
+        }
+        @keyframes extend {
+          from {
+            opacity: 0;
+            transform: scaleX(0);
+          }
+        }
+        @keyframes breathe {
+          50% {
+            opacity: 0.35;
+          }
+        }
+        @keyframes flow {
+          to {
+            stroke-dashoffset: -24;
+          }
+        }
+        @keyframes lane {
+          to {
+            stroke-dashoffset: -40;
+          }
+        }
+        @keyframes expose {
+          from {
+            clip-path: inset(0 100% 0 0);
+          }
+          to {
+            clip-path: inset(0);
+          }
+        }
+        /* the opening: the mark is constructed while the name rises */
+        .hero-fig .draw {
+          animation: draw 1.3s var(--ease-io) backwards;
+          animation-delay: calc(0.25s + var(--i, 0) * 0.12s);
+        }
+        .hero-fig .pop {
+          animation: fade 0.6s ease backwards;
+          animation-delay: calc(0.25s + var(--i, 0) * 0.12s);
+        }
+        /* plates below the fold wait undrawn (.is-armed, set by script), then
+           draw once as they scroll in */
+        .is-armed .draw {
+          stroke-dasharray: 1;
+          stroke-dashoffset: 1;
+        }
+        .is-armed .pop {
+          opacity: 0;
+        }
+        .is-drawing .draw {
+          animation: draw 1.15s var(--ease-io) backwards;
+          animation-delay: calc(var(--i, 0) * 0.07s);
+        }
+        .is-drawing .pop {
+          animation: fade 0.5s ease backwards;
+          animation-delay: calc(0.3s + var(--i, 0) * 0.07s);
+        }
+        .plate:hover .flow,
+        .plate:focus-within .flow {
+          opacity: 1;
+          animation: flow 0.9s linear infinite;
+        }
+        .plate:hover .lane,
+        .plate:focus-within .lane {
+          animation: lane 0.8s linear infinite;
+        }
+        /* changing theme exposes the new sheet over the old one */
+        ::view-transition-old(root),
+        ::view-transition-new(root) {
+          animation: none;
+          mix-blend-mode: normal;
+        }
+        ::view-transition-new(root) {
+          animation: expose 0.7s var(--ease-io);
+        }
+        @media print {
+          .is-armed .draw {
+            stroke-dasharray: none;
+            stroke-dashoffset: 0;
+          }
+          .is-armed .pop {
+            opacity: 1;
+          }
+        }
+
+        /* ---------- responsive ---------- */
+        @media (min-width: 761px) and (max-width: 1000px) {
+          .header-inner,
+          .site-nav {
+            gap: 1.25rem;
+          }
+        }
+        @media (max-width: 900px) {
+          .plate {
+            display: block;
+          }
+          .plate-cap {
+            max-width: 34rem;
+            margin-top: 1.25rem;
+          }
+          .hero-foot {
+            display: block;
+          }
+          .hero-side {
+            margin-top: 1.5rem;
+          }
+        }
+        @media (max-width: 760px) {
+          html {
+            scroll-padding-top: 7.5rem;
+          }
+          .header-tools {
+            margin-left: auto;
+          }
+          .hero-grid,
+          .grid,
+          .work-head {
+            display: block;
+          }
+          .hero-meta {
+            flex-direction: column;
+            margin-bottom: 2.25rem;
+            border-bottom: 0;
+          }
+          .hero-meta > p,
+          .hero-meta > .status {
+            margin: 0;
+            padding: 0.6rem 0;
+            border: 0;
+            border-bottom: 1px solid var(--line);
+          }
+          .hero-fig {
+            max-width: 17rem;
+            margin-top: 3.25rem;
+          }
+          .aside {
+            position: static;
+            margin-bottom: 2rem;
+          }
+          .aside p:not(.label),
+          .work-head p {
+            max-width: 44ch;
+            margin-top: 0.7rem;
+          }
+          .work-head {
+            margin-bottom: 0.5rem;
+          }
+          .work-head .link {
+            margin-top: 0.4rem;
+          }
+          .xp,
+          .stack-group {
+            grid-template-columns: 1fr;
+            row-gap: 0.75rem;
+          }
+          .stack-group {
+            row-gap: 0.25rem;
+          }
+          .xp:first-child .yrs {
+            margin-top: 1.25rem;
+          }
+          .about-notes {
+            grid-template-columns: 1fr;
+          }
         }
       }
     </style>
   </head>
   <body>
     <a class="skip" href="#main" data-i18n="a11y.skip">Skip to content</a>
+
+    <!-- defs shared by the figures below -->
+    <svg class="sprite" aria-hidden="true">
+      <defs>
+        <pattern
+          id="hatch"
+          width="7"
+          height="7"
+          patternUnits="userSpaceOnUse"
+          patternTransform="rotate(45)"
+        >
+          <path d="M0 0v7" />
+        </pattern>
+        <pattern
+          id="hatch-s"
+          width="2.4"
+          height="2.4"
+          patternUnits="userSpaceOnUse"
+          patternTransform="rotate(45)"
+        >
+          <path d="M0 0v2.4" />
+        </pattern>
+      </defs>
+    </svg>
 
     <header class="site-header">
       <div class="wrap header-inner">
@@ -1324,12 +1298,7 @@
           href="#main"
           data-i18n-label="a11y.home"
           aria-label="Cihat Karaboğa — home"
-          ><img
-            src="/favicon.svg"
-            width="22"
-            height="22"
-            alt=""
-          />karaboga.dev</a
+          ><span class="brand-mark" aria-hidden="true"></span>karaboga.dev</a
         >
 
         <nav
@@ -1338,6 +1307,7 @@
           aria-label="Page sections"
         >
           <a href="#work" data-i18n="nav.work">Work</a>
+          <a href="#notes" data-i18n="nav.notes">Notes</a>
           <a href="#experience" data-i18n="nav.experience">Experience</a>
           <a href="#about" data-i18n="nav.about">About</a>
           <a href="#contact" data-i18n="nav.contact">Contact</a>
@@ -1398,7 +1368,7 @@
 
     <main id="main" tabindex="-1">
       <section class="hero" aria-labelledby="name">
-        <div class="wrap">
+        <div class="wrap hero-grid">
           <div class="hero-meta">
             <p data-i18n="hero.eyebrow">Mobile Software Engineer</p>
             <p>
@@ -1407,18 +1377,22 @@
             </p>
             <p class="status" data-i18n="hero.status">Open to new projects</p>
           </div>
-          <h1 id="name">
-            <span class="line"><span>Cihat</span></span>
-            <span class="line"
-              ><span>Karaboğa<span class="dot">.</span></span></span
-            >
-          </h1>
+          <div class="hero-name">
+            <h1 id="name">
+              <span class="line"><span>Cihat</span></span>
+              <span class="line"
+                ><span>Karaboğa<span class="dot">.</span></span></span
+              >
+            </h1>
+            <!-- as wide as the name is set; the script writes the figure -->
+            <div class="dim" aria-hidden="true">
+              <span class="dim-value" id="name-width"></span>
+            </div>
+          </div>
           <div class="hero-foot">
             <p class="hero-subtitle">
               <span data-i18n="hero.subtitle.a">Thoughtful apps,</span>
-              <em class="it" data-i18n="hero.subtitle.b"
-                >solid engineering.</em
-              >
+              <em data-i18n="hero.subtitle.b">solid engineering.</em>
             </p>
             <div class="hero-side">
               <p class="lead" data-i18n="hero.lead">
@@ -1427,41 +1401,99 @@
                 the App Store.
               </p>
               <div class="cta">
-                <a class="btn" href="mailto:cihat@karaboga.dev"
-                  ><span data-i18n="hero.cta1">Get in touch</span
-                  ><svg
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.8"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M5 12h14m-6-6 6 6-6 6" /></svg></a
-                ><a class="link" href="#work"
-                  ><span data-i18n="hero.work">Explore my work</span
-                  ><svg
-                    class="arrow-down"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.8"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M12 5v14m-6-6 6 6 6-6" /></svg
-                ></a>
+                <a
+                  class="btn"
+                  href="mailto:cihat@karaboga.dev"
+                  data-i18n="hero.cta1"
+                  >Get in touch</a
+                ><a class="link" href="#work" data-i18n="hero.work"
+                  >Explore my work</a
+                >
               </div>
             </div>
           </div>
+          <!-- the frontispiece: the mark as it is actually built. Geometry is
+               favicon.svg's own path data: anchors, bézier handles, the axis
+               of symmetry, and two dimensions in the icon's 100-unit square -->
+          <figure class="hero-fig">
+            <svg
+              class="fig mark"
+              viewBox="-18 -18 138 128"
+              aria-hidden="true"
+            >
+              <rect class="h d pop" width="100" height="100" rx="23" />
+              <path class="h c pop i1" d="M50-3v109" />
+              <path
+                class="hatch pop i6"
+                fill-rule="evenodd"
+                d="M14 17c1 21 15 34 36 34s35-13 36-34c-6 13-19 21-36 21S20 30 14 17ZM31 43h38l-6 27c-2 9-7 13-13 13s-11-4-13-13Zm8 12 7 4-2 3Zm22 0-7 4 2 3Z"
+              />
+              <path
+                class="o draw i2"
+                pathLength="1"
+                d="M14 17c1 21 15 34 36 34s35-13 36-34c-6 13-19 21-36 21S20 30 14 17Z"
+              />
+              <path
+                class="o draw i4"
+                pathLength="1"
+                d="M31 43h38l-6 27c-2 9-7 13-13 13s-11-4-13-13Z"
+              />
+              <path class="o pop i7" d="m39 55 7 4-2 3Zm22 0-7 4 2 3Z" />
+              <path
+                class="h pop i8"
+                d="M14 17l1 21M29 51h42M86 17l-1 21M86 17l-6 13M67 38H33M14 17l6 13M63 70l-2 9M56 83H44M37 70l2 9"
+              />
+              <g class="f pop i8">
+                <circle cx="15" cy="38" r="1" />
+                <circle cx="29" cy="51" r="1" />
+                <circle cx="71" cy="51" r="1" />
+                <circle cx="85" cy="38" r="1" />
+                <circle cx="80" cy="30" r="1" />
+                <circle cx="67" cy="38" r="1" />
+                <circle cx="33" cy="38" r="1" />
+                <circle cx="20" cy="30" r="1" />
+                <circle cx="61" cy="79" r="1" />
+                <circle cx="56" cy="83" r="1" />
+                <circle cx="44" cy="83" r="1" />
+                <circle cx="39" cy="79" r="1" />
+              </g>
+              <g class="node pop i9">
+                <rect x="12.7" y="15.7" width="2.6" height="2.6" />
+                <rect x="48.7" y="49.7" width="2.6" height="2.6" />
+                <rect x="84.7" y="15.7" width="2.6" height="2.6" />
+                <rect x="48.7" y="36.7" width="2.6" height="2.6" />
+                <rect x="29.7" y="41.7" width="2.6" height="2.6" />
+                <rect x="67.7" y="41.7" width="2.6" height="2.6" />
+                <rect x="61.7" y="68.7" width="2.6" height="2.6" />
+                <rect x="48.7" y="81.7" width="2.6" height="2.6" />
+                <rect x="35.7" y="68.7" width="2.6" height="2.6" />
+              </g>
+              <path
+                class="h pop i10"
+                d="M14 13v-24M86 13v-24M14-8h72M12.4-6.4l3.2-3.2M84.4-6.4l3.2-3.2M90 17h22M54 83h58M109 17v66M107.4 18.6l3.2-3.2M107.4 84.6l3.2-3.2"
+              />
+              <g class="pop i10">
+                <text x="50" y="-10.4" text-anchor="middle">72</text>
+                <text x="112.4" y="51.6">66</text>
+              </g>
+              <g class="detail pop i11">
+                <text class="t-q" x="11" y="14" text-anchor="end">14, 17</text>
+                <text class="t-q" x="50" y="91.4" text-anchor="middle">
+                  50, 83
+                </text>
+              </g>
+            </svg>
+            <figcaption data-i18n="hero.fig">
+              The mark, drawn from its own SVG path. Karaboğa is Turkish for
+              “black bull”.
+            </figcaption>
+          </figure>
         </div>
       </section>
 
       <section class="section" id="work" aria-labelledby="work-title">
         <div class="wrap grid">
-          <div class="aside">
+          <div class="work-head">
             <h2 id="work-title" data-i18n="work.title">Selected work</h2>
             <p data-i18n="work.intro">
               Open-source projects, experiments, and things I make my own.
@@ -1473,7 +1505,6 @@
               rel="noopener noreferrer"
               ><span data-i18n="work.more">More on GitHub</span
               ><svg
-                class="arrow-out"
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
@@ -1485,156 +1516,392 @@
                 <path d="M7 17 17 7M8 7h9v9" /></svg
             ></a>
           </div>
-          <div class="content">
-            <ol class="work-list">
-              <li>
-                <a
-                  class="work-row"
-                  href="https://mirro.tech"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  data-preview="mirro"
-                  ><span class="work-idx">01</span
-                  ><div class="work-body"
-                    ><h3>mirro</h3>
-                    <p class="work-desc" data-i18n="work.1.desc"
-                      >Your iPhone and iPad screen on your Mac, at full frame
-                      rate over USB. Record, screenshot, and control by
-                      touch.</p>
-                    <p class="work-tech">Swift · SwiftUI · AVFoundation</p></div
-                  ><span class="work-cat" data-i18n="work.1.category"
-                    >macOS app</span
-                  ><span class="work-year">2026</span
-                  ><svg
-                    class="work-arrow"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.6"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
+          <!-- Each project is a plate: a figure of how the thing works, and a
+               title block. Figures are decorative (the caption carries the
+               facts) and show only what the text beside them already says.
+               Classes: .draw strokes are drawn on, .pop fades in after them,
+               .detail is dropped on narrow sheets, .iN is the stagger. -->
+          <ol class="plates">
+            <li class="plate">
+              <div class="plate-fig">
+                <svg
+                  class="fig"
+                  viewBox="0 0 720 420"
+                  aria-hidden="true"
+                >
+                  <text x="80" y="70">iPhone, iPad</text>
+                  <path
+                    class="o b draw"
+                    pathLength="1"
+                    d="M102 86h74a22 22 0 0 1 22 22v204a22 22 0 0 1-22 22h-74a22 22 0 0 1-22-22V108a22 22 0 0 1 22-22Z"
+                  />
+                  <rect class="h pop i2" x="88" y="94" width="102" height="232" rx="15" />
+                  <rect class="f pop i2" x="123" y="102" width="32" height="9" rx="4.5" />
+                  <!-- the same screen twice: on the phone, and mirrored in the
+                       window. Written out both times because rules like
+                       `.fig .h` do not reach inside a <use> instance. -->
+                  <g class="pop i3" transform="translate(88 94)">
+                    <rect class="ft" x="10" y="38" width="82" height="46" rx="6" />
+                    <path
+                      class="h"
+                      d="M10 26h82M10 100h60M10 114h42M10 186h82M10 200h50M10 132h37v37H10ZM55 132h37v37H55Z"
+                    />
+                    <path
+                      class="h"
+                      d="M30.5 217a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0ZM54.5 217a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0ZM78.5 217a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0Z"
+                    />
+                  </g>
+                  <path class="o draw i3" pathLength="1" d="M212 210h126" />
+                  <path class="f pop i5" d="M348 210l-11-4.5v9Z" />
+                  <path class="flow" d="M212 210h126" />
+                  <text class="pop i4" x="275" y="197" text-anchor="middle">USB</text>
+                  <text
+                    class="t-q detail pop i4"
+                    x="275"
+                    y="233"
+                    text-anchor="middle"
+                    data-i18n="fig.rate"
+                    >full frame rate</text
                   >
-                    <path d="M7 17 17 7M8 7h9v9" /></svg
-                ></a>
-              </li>
-              <li>
-                <a
-                  class="work-row"
-                  href="https://github.com/karabogadev/flutter_app_boilerplate"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  data-preview="boilerplate"
-                  ><span class="work-idx">02</span
-                  ><div class="work-body"
-                    ><h3>Flutter App Boilerplate</h3>
-                    <p class="work-desc" data-i18n="work.2.desc"
-                      >A considered starting point for your next app. Clean
-                      Architecture, BLoC, and offline-first storage, ready to
-                      build on.</p>
-                    <p class="work-tech">Flutter · BLoC · Hive CE</p></div
-                  ><span class="work-cat" data-i18n="work.2.category"
-                    >Developer tooling</span
-                  ><span class="work-year">2026</span
-                  ><svg
-                    class="work-arrow"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.6"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M7 17 17 7M8 7h9v9" /></svg
-                ></a>
-              </li>
-              <li>
-                <a
-                  class="work-row"
-                  href="https://github.com/karabogadev/traffic_racer"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  data-preview="racer"
-                  ><span class="work-idx">03</span
-                  ><div class="work-body"
-                    ><h3>Traffic Racer</h3>
-                    <p class="work-desc" data-i18n="work.3.desc"
-                      >An endless road, built with Flutter. Exploring real-time
-                      gameplay and the Flame game engine.</p>
-                    <p class="work-tech">Flutter · Flame · Dart</p></div
-                  ><span class="work-cat" data-i18n="work.3.category"
-                    >Game development</span
-                  ><span class="work-year">2025</span
-                  ><svg
-                    class="work-arrow"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.6"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M7 17 17 7M8 7h9v9" /></svg
-                ></a>
-              </li>
-              <li>
-                <a
-                  class="work-row"
-                  href="https://github.com/karabogadev/karaboga.dev"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  data-preview="site"
-                  ><span class="work-idx">04</span
-                  ><div class="work-body"
-                    ><h3>karaboga.dev</h3>
-                    <p class="work-desc" data-i18n="work.4.desc"
-                      >A small, fast home on the web. Two languages, two themes,
-                      and an emphasis on the details.</p>
-                    <p class="work-tech">HTML · CSS · JavaScript</p></div
-                  ><span class="work-cat" data-i18n="work.4.category"
-                    >Personal website</span
-                  ><span class="work-year">2026</span
-                  ><svg
-                    class="work-arrow"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.6"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M7 17 17 7M8 7h9v9" /></svg
-                ></a>
-              </li>
-            </ol>
-          </div>
-        </div>
-        <div class="preview" aria-hidden="true">
-          <div class="preview-card">
-            <div class="pv pv-mirro">
-              <div class="pv-window"><i></i><div class="pv-phone"></div></div>
-            </div>
-            <div class="pv pv-code"><span><b>lib/</b>
- ├─ core/
- ├─ features/
- │   ├─ data/
- │   ├─ domain/
- │   └─ presentation/
- └─ <b>main.dart</b></span></div>
-            <div class="pv pv-racer">
-              <div class="road"><i class="car"></i><i class="car"></i></div>
-            </div>
-            <div class="pv pv-site">
-              <div>
-                <small>Mobile Software Engineer</small>
-                <strong>Cihat<br />Karaboğa<span>.</span></strong>
-                <em>Thoughtful apps, solid engineering.</em>
+                  <text x="358" y="56">Mac</text>
+                  <path
+                    class="o b draw i4"
+                    pathLength="1"
+                    d="M370 70h258a12 12 0 0 1 12 12v256a12 12 0 0 1-12 12H370a12 12 0 0 1-12-12V82a12 12 0 0 1 12-12Z"
+                  />
+                  <path class="h pop i6" d="M358 100h282" />
+                  <g class="h pop i6">
+                    <circle cx="376" cy="85" r="4" />
+                    <circle cx="390" cy="85" r="4" />
+                    <circle cx="404" cy="85" r="4" />
+                  </g>
+                  <rect class="o pop i7" x="456" y="114" width="86" height="196" rx="13" />
+                  <g class="pop i7" transform="translate(456 114) scale(.843)">
+                    <rect class="ft" x="10" y="38" width="82" height="46" rx="6" />
+                    <path
+                      class="h"
+                      d="M10 26h82M10 100h60M10 114h42M10 186h82M10 200h50M10 132h37v37H10ZM55 132h37v37H55Z"
+                    />
+                    <path
+                      class="h"
+                      d="M30.5 217a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0ZM54.5 217a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0ZM78.5 217a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0Z"
+                    />
+                  </g>
+                  <g class="detail pop i8">
+                    <circle class="f" cx="363" cy="382" r="4" />
+                    <text x="374" y="387" data-i18n="fig.record">Record</text>
+                    <rect class="o" x="440" y="376" width="13" height="10" rx="1.5" />
+                    <text x="461" y="387" data-i18n="fig.shot">Screenshot</text>
+                    <circle class="f" cx="566" cy="381" r="2" />
+                    <circle class="o" cx="566" cy="381" r="6" />
+                    <text x="580" y="387" data-i18n="fig.touch">Touch</text>
+                  </g>
+                </svg>
               </div>
-            </div>
-          </div>
+              <div class="plate-cap">
+                <p class="plate-no"><span data-i18n="work.fig">Fig.</span> 1</p>
+                <h3>
+                  <a
+                    href="https://mirro.tech"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >mirro</a
+                  >
+                </h3>
+                <p class="plate-desc" data-i18n="work.1.desc">
+                  Your iPhone and iPad screen on your Mac, at full frame rate
+                  over USB. Record, screenshot, and control by touch.
+                </p>
+                <dl class="tb">
+                  <div>
+                    <dt data-i18n="work.type">Type</dt>
+                    <dd data-i18n="work.1.category">macOS app</dd>
+                  </div>
+                  <div>
+                    <dt data-i18n="work.year">Year</dt>
+                    <dd>2026</dd>
+                  </div>
+                  <div>
+                    <dt data-i18n="work.built">Built with</dt>
+                    <dd>Swift, SwiftUI, AVFoundation</dd>
+                  </div>
+                </dl>
+                <p class="plate-link" aria-hidden="true">
+                  mirro.tech
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M7 17 17 7M8 7h9v9" />
+                  </svg>
+                </p>
+              </div>
+            </li>
+            <li class="plate">
+              <div class="plate-fig">
+                <svg
+                  class="fig"
+                  viewBox="0 0 720 420"
+                  aria-hidden="true"
+                >
+                  <text x="72" y="92">lib/</text>
+                  <path class="o draw" pathLength="1" d="M80 104v228" />
+                  <path
+                    class="o draw i1"
+                    pathLength="1"
+                    d="M80 140h20M80 188h20M80 332h20"
+                  />
+                  <path
+                    class="o draw i2"
+                    pathLength="1"
+                    d="M112 200v96M112 224h20M112 260h20M112 296h20"
+                  />
+                  <g class="pop i3">
+                    <text x="108" y="145">core/</text>
+                    <text x="108" y="193">features/</text>
+                    <text x="140" y="229">data/</text>
+                    <text x="140" y="265">domain/</text>
+                    <text x="140" y="301">presentation/</text>
+                    <text x="108" y="337">main.dart</text>
+                  </g>
+                  <path class="ft pop i5" d="M360 178h288v64H360Z" />
+                  <path class="o draw i3" pathLength="1" d="M360 92h288v64H360Z" />
+                  <path class="o b draw i4" pathLength="1" d="M360 178h288v64H360Z" />
+                  <path class="o draw i5" pathLength="1" d="M360 264h288v64H360Z" />
+                  <path class="o pop i6" d="M504 156v13M504 264v-13" />
+                  <path class="f pop i6" d="M504 178l-5-10h10ZM504 242l-5 10h10Z" />
+                  <path class="flow" d="M504 156v22M504 264v-22" />
+                  <g class="pop i6">
+                    <text x="378" y="129">presentation</text>
+                    <text x="378" y="215">domain</text>
+                    <text x="378" y="301">data</text>
+                  </g>
+                  <g class="detail pop i7">
+                    <text class="t-q" x="630" y="129" text-anchor="end">BLoC</text>
+                    <text class="t-q" x="630" y="301" text-anchor="end">
+                      Hive CE
+                    </text>
+                  </g>
+                </svg>
+              </div>
+              <div class="plate-cap">
+                <p class="plate-no"><span data-i18n="work.fig">Fig.</span> 2</p>
+                <h3>
+                  <a
+                    href="https://github.com/karabogadev/flutter_app_boilerplate"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >Flutter App Boilerplate</a
+                  >
+                </h3>
+                <p class="plate-desc" data-i18n="work.2.desc">
+                  A considered starting point for your next app. Clean
+                  Architecture, BLoC, and offline-first storage, ready to build
+                  on.
+                </p>
+                <dl class="tb">
+                  <div>
+                    <dt data-i18n="work.type">Type</dt>
+                    <dd data-i18n="work.2.category">Developer tooling</dd>
+                  </div>
+                  <div>
+                    <dt data-i18n="work.year">Year</dt>
+                    <dd>2026</dd>
+                  </div>
+                  <div>
+                    <dt data-i18n="work.built">Built with</dt>
+                    <dd>Flutter, BLoC, Hive CE</dd>
+                  </div>
+                </dl>
+                <p class="plate-link" aria-hidden="true">
+                  GitHub
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M7 17 17 7M8 7h9v9" />
+                  </svg>
+                </p>
+              </div>
+            </li>
+            <li class="plate">
+              <div class="plate-fig">
+                <svg
+                  class="fig"
+                  viewBox="0 0 720 420"
+                  aria-hidden="true"
+                >
+                  <path class="ft" d="M132 0h240v420H132Z" />
+                  <path class="o b draw" pathLength="1" d="M132-10v440" />
+                  <path class="o b draw i1" pathLength="1" d="M372-10v440" />
+                  <path class="lane pop i2" d="M212-10v440M292-10v440" />
+                  <g class="o pop i3">
+                    <rect x="154" y="70" width="36" height="66" rx="8" />
+                    <rect x="314" y="150" width="36" height="66" rx="8" />
+                  </g>
+                  <rect class="hatch pop i4" x="234" y="290" width="36" height="66" rx="8" />
+                  <rect class="o b pop i4" x="234" y="290" width="36" height="66" rx="8" />
+                  <path class="o pop i5" d="M252 276v-28" />
+                  <path class="f pop i5" d="M252 238l-5 10h10Z" />
+                  <path class="o draw i4" pathLength="1" d="M548 132a78 78 0 0 1 0 156" />
+                  <path class="o draw i6" pathLength="1" d="M548 288a78 78 0 0 1 0-156" />
+                  <path class="flow" d="M548 132a78 78 0 0 1 0 156 78 78 0 0 1 0-156" />
+                  <path class="f pop i7" d="M626 217l-5-10h10ZM470 203l-5 10h10Z" />
+                  <g class="node pop i7">
+                    <circle cx="548" cy="132" r="4.5" />
+                    <circle cx="548" cy="288" r="4.5" />
+                  </g>
+                  <g class="pop i8">
+                    <text x="548" y="112" text-anchor="middle">update(dt)</text>
+                    <text x="548" y="320" text-anchor="middle">render(canvas)</text>
+                    <text class="t-q" x="548" y="215" text-anchor="middle">Flame</text>
+                  </g>
+                </svg>
+              </div>
+              <div class="plate-cap">
+                <p class="plate-no"><span data-i18n="work.fig">Fig.</span> 3</p>
+                <h3>
+                  <a
+                    href="https://github.com/karabogadev/traffic_racer"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >Traffic Racer</a
+                  >
+                </h3>
+                <p class="plate-desc" data-i18n="work.3.desc">
+                  An endless road, built with Flutter. Exploring real-time
+                  gameplay and the Flame game engine.
+                </p>
+                <dl class="tb">
+                  <div>
+                    <dt data-i18n="work.type">Type</dt>
+                    <dd data-i18n="work.3.category">Game development</dd>
+                  </div>
+                  <div>
+                    <dt data-i18n="work.year">Year</dt>
+                    <dd>2025</dd>
+                  </div>
+                  <div>
+                    <dt data-i18n="work.built">Built with</dt>
+                    <dd>Flutter, Flame, Dart</dd>
+                  </div>
+                </dl>
+                <p class="plate-link" aria-hidden="true">
+                  GitHub
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M7 17 17 7M8 7h9v9" />
+                  </svg>
+                </p>
+              </div>
+            </li>
+            <li class="plate">
+              <div class="plate-fig">
+                <svg
+                  class="fig"
+                  viewBox="0 0 720 420"
+                  aria-hidden="true"
+                >
+                  <g class="ft pop i3">
+                    <rect x="88" y="88" width="23" height="272" />
+                    <rect x="119" y="88" width="23" height="272" />
+                    <rect x="150" y="88" width="23" height="272" />
+                    <rect x="181" y="88" width="23" height="272" />
+                    <rect x="212" y="88" width="23" height="272" />
+                    <rect x="243" y="88" width="23" height="272" />
+                    <rect x="274" y="88" width="23" height="272" />
+                    <rect x="305" y="88" width="23" height="272" />
+                    <rect x="336" y="88" width="23" height="272" />
+                    <rect x="367" y="88" width="23" height="272" />
+                    <rect x="398" y="88" width="23" height="272" />
+                    <rect x="429" y="88" width="23" height="272" />
+                  </g>
+                  <path class="o b draw" pathLength="1" d="M72 40h396v336H72Z" />
+                  <path class="h pop i2" d="M72 72h396M330 56h22M362 56h22M394 56h22M426 56h26" />
+                  <path class="f pop i2" d="M88 51h11v10H88Z" />
+                  <text class="fig-name pop i4" x="88" y="150">Cihat</text>
+                  <text class="fig-name pop i4" x="88" y="194">
+                    Karaboğa<tspan class="fred">.</tspan>
+                  </text>
+                  <path class="h pop i5" d="M88 214h196M88 209v10M284 209v10" />
+                  <path class="h pop i6" d="M88 246h240v50H88ZM88 308h240v50H88Z" />
+                  <path class="h pop i6" d="M344 256h108M344 270h84M344 318h108M344 332h70" />
+                  <path class="h pop i7" d="M88 396h364M88 390v12M452 390v12" />
+                  <path class="flow" d="M88 396h364" />
+                  <text class="pop i7" x="270" y="414" text-anchor="middle">80rem</text>
+                  <path class="h d pop i8" d="M468 114h36M468 184h36" />
+                  <path class="o pop i8" d="M512 96h112v36H512ZM568 96v36" />
+                  <g class="pop i8">
+                    <text x="540" y="119" text-anchor="middle">EN</text>
+                    <text x="596" y="119" text-anchor="middle">TR</text>
+                  </g>
+                  <path class="o pop i9" d="M512 160h48v48h-48Z" />
+                  <path class="f pop i9" d="M576 160h48v48h-48Z" />
+                  <g class="detail pop i10">
+                    <text class="t-q" x="512" y="252">index.html</text>
+                    <text class="t-q" x="512" y="276">site.css</text>
+                    <text class="t-q" x="512" y="312">12 col</text>
+                  </g>
+                </svg>
+              </div>
+              <div class="plate-cap">
+                <p class="plate-no"><span data-i18n="work.fig">Fig.</span> 4</p>
+                <h3>
+                  <a
+                    href="https://github.com/karabogadev/karaboga.dev"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >karaboga.dev</a
+                  >
+                </h3>
+                <p class="plate-desc" data-i18n="work.4.desc">
+                  A small, fast home on the web. Two languages, two themes, and
+                  an emphasis on the details.
+                </p>
+                <dl class="tb">
+                  <div>
+                    <dt data-i18n="work.type">Type</dt>
+                    <dd data-i18n="work.4.category">Personal website</dd>
+                  </div>
+                  <div>
+                    <dt data-i18n="work.year">Year</dt>
+                    <dd>2026</dd>
+                  </div>
+                  <div>
+                    <dt data-i18n="work.built">Built with</dt>
+                    <dd>HTML, CSS, JavaScript</dd>
+                  </div>
+                </dl>
+                <p class="plate-link" aria-hidden="true">
+                  GitHub
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M7 17 17 7M8 7h9v9" />
+                  </svg>
+                </p>
+              </div>
+            </li>
+          </ol>
         </div>
       </section>
 
@@ -1646,31 +1913,18 @@
               Write-ups from real projects: what broke, what worked, and the
               code.
             </p>
-            <a class="link" href="/notes/"
-              ><span data-i18n="notes.more">All notes</span
-              ><svg
-                class="arrow-out"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.8"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M5 12h14m-6-6 6 6-6 6" /></svg
-            ></a>
+            <a class="link" href="/notes/" data-i18n="notes.more">All notes</a>
           </div>
           <!-- latest three, newest first; notes are English-only -->
-          <ol class="content notes-list" lang="en">
+          <ol class="content note-list" lang="en">
             <li>
               <a
-                class="note"
+                class="note-row"
                 href="/notes/headless-chrome-500px-minimum-width"
                 ><time datetime="2026-10-10">Oct 2026</time
                 ><div
                   ><h3>Headless Chrome won’t go below 500px wide: three fixes</h3>
-                  <p class="note-desc"
+                  <p
                     >A 390px screenshot is a cropped 500px layout — and three
                     ways to get a real narrow viewport.</p
                   ></div
@@ -1679,12 +1933,12 @@
             </li>
             <li>
               <a
-                class="note"
+                class="note-row"
                 href="/notes/flutter-offline-sync-queue-hive-ce"
                 ><time datetime="2026-10-10">Oct 2026</time
                 ><div
                   ><h3>A Flutter offline sync queue on Hive CE, gaps included</h3>
-                  <p class="note-desc"
+                  <p
                     >How queued writes are stored, ordered, retried and dropped
                     — and what's left out.</p
                   ></div
@@ -1714,7 +1968,6 @@
               rel="me noopener noreferrer"
               ><span data-i18n="xp.more">Find me on LinkedIn</span
               ><svg
-                class="arrow-out"
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
@@ -1728,7 +1981,10 @@
           </div>
           <ol class="content xp-list">
             <li class="xp">
-              <p class="xp-when" data-i18n="xp.1.when">2025 — Present</p>
+              <div>
+                <span class="yrs" aria-hidden="true"><i></i><i></i><i></i><i></i><i class="on"></i><i class="on now"></i></span>
+                <p class="xp-when" data-i18n="xp.1.when">2025 — Present</p>
+              </div>
               <div>
                 <h3>Altur Teknoloji</h3>
                 <p class="xp-role" data-i18n="xp.1.role">Mobile Developer</p>
@@ -1741,7 +1997,10 @@
               </div>
             </li>
             <li class="xp">
-              <p class="xp-when" data-i18n="xp.2.when">2023 — 2024</p>
+              <div>
+                <span class="yrs" aria-hidden="true"><i></i><i></i><i class="on"></i><i class="on"></i><i></i><i></i></span>
+                <p class="xp-when" data-i18n="xp.2.when">2023 — 2024</p>
+              </div>
               <div>
                 <h3>Bookcars.com</h3>
                 <p class="xp-role" data-i18n="xp.2.role">Mobile Developer</p>
@@ -1755,7 +2014,10 @@
               </div>
             </li>
             <li class="xp">
-              <p class="xp-when" data-i18n="xp.3.when">2022 — 2024</p>
+              <div>
+                <span class="yrs" aria-hidden="true"><i></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span>
+                <p class="xp-when" data-i18n="xp.3.when">2022 — 2024</p>
+              </div>
               <div>
                 <h3>Yolcu360</h3>
                 <p class="xp-role" data-i18n="xp.3.role">Mobile Developer</p>
@@ -1768,7 +2030,10 @@
               </div>
             </li>
             <li class="xp">
-              <p class="xp-when" data-i18n="xp.4.when">2021 — 2022</p>
+              <div>
+                <span class="yrs" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i></span>
+                <p class="xp-when" data-i18n="xp.4.when">2021 — 2022</p>
+              </div>
               <div>
                 <h3>KB Yazılım</h3>
                 <p class="xp-role" data-i18n="xp.4.role">
@@ -1793,7 +2058,7 @@
           <div class="content">
             <p class="statement">
               <span data-i18n="about.lead.a">What I care about is</span>
-              <em class="it" data-i18n="about.lead.b">boring releases</em
+              <em data-i18n="about.lead.b">boring releases</em
               ><span data-i18n="about.lead.c"
                 >: apps that stay fast, don't crash, and go out on a pipeline
                 nobody has to babysit.</span
@@ -1855,7 +2120,7 @@
           <div class="content">
             <h2 class="contact-title" id="contact-title">
               <span data-i18n="contact.title.a">Have something</span>
-              <em class="it" data-i18n="contact.title.b">in mind?</em>
+              <em data-i18n="contact.title.b">in mind?</em>
             </h2>
             <p class="contact-desc" data-i18n="contact.desc">
               A new app, a tricky problem, or just a hello. I'd love to hear
@@ -1933,12 +2198,13 @@
       </section>
     </main>
 
-    <footer>
+    <footer class="site-footer">
       <div class="wrap">
         <div class="footer-inner">
-          <span class="footer-note" data-i18n="footer.note"
-            >© 2026 Cihat Karaboğa. Made with intention.</span
-          >
+          <p class="footer-note" data-i18n="footer.note">
+            © 2026 Cihat Karaboğa. Set in Newsreader and Sofia Sans. No build
+            step.
+          </p>
           <nav
             class="footer-links"
             data-i18n-label="a11y.social"
@@ -1990,6 +2256,14 @@
               >
                 <path d="M7 17 17 7M8 7h9v9" /></svg></a
             ><a href="/privacy" data-i18n="footer.privacy">Privacy</a
+            ><button
+              class="grid-btn"
+              id="grid-toggle"
+              type="button"
+              aria-pressed="false"
+              data-i18n="footer.grid"
+            >
+              Show grid</button
             ><a href="#main"
               ><span data-i18n="footer.top">Back to top</span
               ><svg
@@ -2011,29 +2285,41 @@
     <script>
       (function () {
         var html = document.documentElement;
-        var THEME_COLOR = { dark: "#0c0c0d", light: "#f6f6f3" };
+        var THEME_COLOR = { dark: "#0d2038", light: "#f3f4f1" };
 
         /* ---------- theme ---------- */
         var themeMeta = document.getElementById("theme-color");
         var themeChosen = false;
+        var reducedMotion = window.matchMedia(
+          "(prefers-reduced-motion: reduce)",
+        );
+        function setTheme(theme) {
+          html.setAttribute("data-theme", theme);
+          if (themeMeta) themeMeta.content = THEME_COLOR[theme];
+        }
         document
           .getElementById("theme-toggle")
           .addEventListener("click", function () {
             themeChosen = true;
             var next =
               html.getAttribute("data-theme") === "dark" ? "light" : "dark";
-            html.setAttribute("data-theme", next);
             try {
               localStorage.setItem("theme", next);
             } catch (_) {}
-            if (themeMeta) themeMeta.content = THEME_COLOR[next];
+            // the new sheet is exposed over the old one (see `expose` in the
+            // CSS); without the API, or with reduced motion, it just swaps
+            if (document.startViewTransition && !reducedMotion.matches) {
+              document.startViewTransition(function () {
+                setTheme(next);
+              });
+            } else setTheme(next);
           });
 
         /* ---------- language ----------
          The markup ships in English so crawlers index a complete English page;
          Turkish is applied on top from this dictionary. Every value is plain
-         text set via textContent — no markup, no innerHTML. Phrases that carry
-         the serif italic are split into their own keys. */
+         text set via textContent — no markup, no innerHTML, so a keyed element
+         is always a leaf. Phrases that carry emphasis are their own keys. */
         var STRINGS = {
           tr: {
             "a11y.skip": "İçeriğe geç",
@@ -2048,6 +2334,7 @@
             "meta.desc":
               "Cihat Karaboğa, İstanbul’da 5+ yıldır Flutter ve Dart ile hızlı ve güvenilir iOS ve Android uygulamaları geliştiren bir mobil yazılım mühendisi.",
             "nav.work": "Projeler",
+            "nav.notes": "Notlar",
             "nav.experience": "Deneyim",
             "nav.about": "Hakkımda",
             "nav.contact": "İletişim",
@@ -2060,10 +2347,20 @@
               "Fikirleri hızlı ve güvenilir mobil deneyimlere dönüştürüyorum. 5+ yıldır Flutter ve Dart ile ilk satır koddan mağaza yayınına kadar geliştiriyorum.",
             "hero.cta1": "İletişime geç",
             "hero.work": "Projelerimi keşfet",
+            "hero.fig":
+              "İşaret, kendi SVG yolundan çizildi. Soyadındaki kara boğa.",
             "work.title": "Seçili projeler",
             "work.intro":
               "Açık kaynak projeler, denemeler ve kendi imzamı taşıyan işler.",
             "work.more": "GitHub’da daha fazlası",
+            "work.fig": "Şek.",
+            "work.type": "Tür",
+            "work.year": "Yıl",
+            "work.built": "Teknoloji",
+            "fig.rate": "tam kare hızı",
+            "fig.record": "Kayıt",
+            "fig.shot": "Ekran görüntüsü",
+            "fig.touch": "Dokunma",
             "work.1.category": "macOS uygulaması",
             "work.1.desc":
               "iPhone ve iPad ekranın, USB üzerinden tam kare hızıyla Mac’inde. Kayıt al, ekran görüntüsü çek, dokunarak kontrol et.",
@@ -2121,7 +2418,9 @@
               "Yeni bir uygulama, zor bir problem ya da sadece bir merhaba. Konuşalım.",
             "contact.copy": "Adresi kopyala",
             "contact.alternative": "Ayrıca şu adresten ulaşabilirsin:",
-            "footer.note": "© 2026 Cihat Karaboğa. Özenle geliştirildi.",
+            "footer.note":
+              "© 2026 Cihat Karaboğa. Newsreader ve Sofia Sans ile dizildi. Build adımı yok.",
+            "footer.grid": "Izgarayı göster",
             "footer.top": "Başa dön",
             "footer.privacy": "Gizlilik",
           },
@@ -2232,6 +2531,10 @@
                   html.lang === "tr"
                     ? email + " kopyalandı."
                     : email + " copied.";
+                button.classList.add("is-copied");
+                setTimeout(function () {
+                  button.classList.remove("is-copied");
+                }, 1600);
               } catch (_) {
                 var range = document.createRange();
                 range.selectNodeContents(emailLink);
@@ -2246,84 +2549,14 @@
             });
           });
 
-        /* ---------- project preview that trails the cursor ---------- */
-        var header = document.querySelector(".site-header");
-        var preview = document.querySelector(".preview");
-        var workList = document.querySelector(".work-list");
-        var finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
-        var reducedMotion = window.matchMedia(
-          "(prefers-reduced-motion: reduce)",
-        );
-        var pos = { x: 0, y: 0, tx: 0, ty: 0 };
-        var following = false;
-        var snap = true;
-
-        function follow() {
-          var ease = reducedMotion.matches ? 1 : 0.16;
-          var dx = pos.tx - pos.x;
-          pos.x += dx * ease;
-          pos.y += (pos.ty - pos.y) * ease;
-          // lean into horizontal movement, like a card being carried
-          var tilt = reducedMotion.matches
-            ? 0
-            : Math.max(-7, Math.min(7, dx * 0.08));
-          preview.style.transform =
-            "translate3d(" +
-            pos.x.toFixed(1) +
-            "px," +
-            pos.y.toFixed(1) +
-            "px,0) rotate(" +
-            tilt.toFixed(2) +
-            "deg)";
-          if (Math.abs(dx) > 0.3 || Math.abs(pos.ty - pos.y) > 0.3) {
-            requestAnimationFrame(follow);
-          } else {
-            following = false;
-          }
-        }
-        function hidePreview() {
-          preview.classList.remove("is-on");
-          snap = true;
-        }
-        function track(event) {
-          if (!finePointer.matches) return;
-          var row = event.target.closest("[data-preview]");
-          if (!row) return hidePreview();
-          preview.dataset.show = row.dataset.preview;
-          var w = preview.offsetWidth;
-          var h = preview.offsetHeight;
-          // keep the card beside the cursor and clear of the sticky header
-          var top = header.getBoundingClientRect().bottom + 16;
-          pos.tx = Math.min(event.clientX + 32, window.innerWidth - w - 24);
-          pos.ty = Math.max(
-            top,
-            Math.min(event.clientY - h / 2, window.innerHeight - h - 24),
-          );
-          if (snap) {
-            pos.x = pos.tx;
-            pos.y = pos.ty;
-            snap = false;
-          }
-          preview.classList.add("is-on");
-          if (!following) {
-            following = true;
-            requestAnimationFrame(follow);
-          }
-        }
-        workList.addEventListener("pointerover", track);
-        workList.addEventListener("pointermove", track);
-        workList.addEventListener("pointerleave", hidePreview);
-        // scrolling moves the rows, not the pointer: drop the card until it moves
-        window.addEventListener("scroll", hidePreview, { passive: true });
-
         /* ---------- header state + active section ---------- */
+        var header = document.querySelector(".site-header");
         var navLinks = Array.from(document.querySelectorAll(".site-nav a"));
         var navSections = navLinks.map(function (link) {
           return document.querySelector(link.hash);
         });
         var framePending = false;
         function updateNavigation() {
-          header.classList.toggle("is-scrolled", window.scrollY > 8);
           var boundary = header.getBoundingClientRect().height + 70;
           var current = null;
           navSections.forEach(function (section, index) {
@@ -2360,10 +2593,81 @@
               stored = localStorage.getItem("theme");
             } catch (_) {}
             if (themeChosen || stored === "light" || stored === "dark") return;
-            var theme = event.matches ? "dark" : "light";
-            html.dataset.theme = theme;
-            if (themeMeta) themeMeta.content = THEME_COLOR[theme];
+            setTheme(event.matches ? "dark" : "light");
           });
+      })();
+    </script>
+    <!-- Decoration only, and kept in its own script on purpose: if anything
+         here throws, theme, language and navigation above still work. -->
+    <script>
+      (function () {
+        var calm = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+        /* ---------- the name, measured ---------- */
+        var name = document.querySelector(".hero-name");
+        var readout = document.getElementById("name-width");
+        // reports once on observe, then on every change of width, including
+        // the one when the web font swaps in
+        if (name && readout && "ResizeObserver" in window) {
+          new ResizeObserver(function () {
+            readout.textContent =
+              Math.round(name.getBoundingClientRect().width) + " px";
+          }).observe(name);
+        }
+
+        /* ---------- plates draw themselves as they scroll in ----------
+         Only figures still below the fold are armed (undrawn), so nothing on
+         screen is ever hidden. If the observer never reports, every figure is
+         put back after 1.5s: the drawing is decoration, the figure is content. */
+        var plates = document.querySelectorAll(".plate-fig");
+        if ("IntersectionObserver" in window && !calm.matches) {
+          var heard = false;
+          var observer = new IntersectionObserver(
+            function (entries) {
+              heard = true;
+              entries.forEach(function (entry) {
+                if (!entry.isIntersecting) return;
+                entry.target.classList.remove("is-armed");
+                entry.target.classList.add("is-drawing");
+                observer.unobserve(entry.target);
+              });
+            },
+            { rootMargin: "0px 0px -15% 0px" },
+          );
+          plates.forEach(function (plate) {
+            if (plate.getBoundingClientRect().top < window.innerHeight) return;
+            plate.classList.add("is-armed");
+            observer.observe(plate);
+          });
+          setTimeout(function () {
+            if (heard) return;
+            plates.forEach(function (plate) {
+              plate.classList.remove("is-armed");
+            });
+          }, 1500);
+        }
+
+        /* ---------- the 12-column grid, on request ---------- */
+        var gridButton = document.getElementById("grid-toggle");
+        if (gridButton) {
+          var overlay = null;
+          gridButton.addEventListener("click", function () {
+            if (!overlay) {
+              overlay = document.createElement("div");
+              overlay.className = "grid-overlay";
+              overlay.setAttribute("aria-hidden", "true");
+              overlay.hidden = true;
+              var columns = document.createElement("div");
+              columns.className = "wrap";
+              for (var i = 0; i < 12; i++)
+                columns.appendChild(document.createElement("i"));
+              overlay.appendChild(columns);
+              document.body.appendChild(overlay);
+            }
+            overlay.hidden = !overlay.hidden;
+            gridButton.setAttribute("aria-pressed", String(!overlay.hidden));
+          });
+        }
       })();
     </script>
   </body>

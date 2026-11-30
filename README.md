@@ -2,21 +2,25 @@
 
 Personal site of **Cihat Karaboğa** — mobile software engineer, Türkiye.
 
-A static site with no build step. `index.html` is self-contained — inline CSS and a small
-inline script, no build step. Built for speed and SEO with semantic HTML,
-Open Graph + Twitter cards, JSON-LD structured data, a sitemap and a manifest.
-Type is Inter Tight with Instrument Serif italic accents (Google Fonts) and
-system-font fallbacks. The design system is documented in `DESIGN.md`.
+A static site with no build step and no dependencies. Every page links one
+shared stylesheet, `site.css` (tokens, header and footer, shared components);
+a page's own rules sit in its `<style>` inside `@layer page`, and its script is
+inline. Built for speed and SEO with semantic HTML, Open Graph + Twitter cards,
+JSON-LD structured data, a sitemap and a manifest. Type is Newsreader for the
+text and Sofia Sans Semi Condensed for labels (Google Fonts), with system-font
+fallbacks. The design system is documented in `DESIGN.md`.
 
-Sections: introduction with a live Istanbul clock, a numbered selected-work list
-with cursor-following previews on pointer devices, experience, about, stack, and
-contact. Navigation stays visible on mobile. The project previews are lightweight
-HTML/CSS motifs, not product screenshots.
+Sections: introduction with a live Istanbul clock and a drawing of the mark,
+selected work as four plates (an inline SVG figure and a title block each),
+notes, experience with a year strip, about, stack, and contact. Navigation stays
+visible on mobile. The figures are drawings of how each project works, not
+product screenshots, and they show on every device.
 
 ## Themes and language
 
-Light/dark follows the system preference and is overridable from the header;
-the choice is stored in `localStorage` and applied before first paint.
+Light ("blueline") and dark ("blueprint") follow the system preference and are
+overridable from the header; the choice is stored in `localStorage` and applied
+before first paint. Without JavaScript the page is the blueprint.
 
 The page ships in English so crawlers index a complete English document.
 Turkish is applied on top from an inline dictionary keyed by `data-i18n`
@@ -36,13 +40,15 @@ access is unavailable. Reduced-motion preferences disable animation.
 To add or change a string, add the `data-i18n` attribute to the element and the
 matching key to the `STRINGS.tr` object — the English side is snapshotted from
 the markup at load, so it never needs a second dictionary.
-A phrase set in the serif italic is its own key on its own `<em>`, so no
-translation ever needs markup.
+A keyed element is always a leaf: its text is replaced, so it cannot contain
+other elements. A phrase that carries emphasis is its own key on its own `<em>`,
+and a figure label that is a word is a keyed SVG `<text>`, so no translation
+ever needs markup.
 
 ## Notes
 
-`/notes/` holds write-ups from real projects, one static HTML file per note
-sharing `notes/notes.css` — still no build step. Each note carries
+`/notes/` holds write-ups from real projects, one static HTML file per note,
+styled by `site.css` through `<main class="doc">` — still no build step. Each note carries
 `BlogPosting` JSON-LD whose author is the home page's `#person`, so search and
 AI engines attach the writing to the same entity. `WRITING.md` has the rules
 every note follows (sources for every fact, real example first, versions,
@@ -72,7 +78,9 @@ docker run --rm -p 8080:3000 karaboga-dev
 ```
 
 `nginx.conf` adds gzip, long-cache headers for static assets, and wires up the
-custom `404.html`.
+custom `404.html`. The `Dockerfile` copies an explicit list of files plus
+`notes/`: a new top-level file (as `site.css` was) ships only once it is added
+to that list.
 
 ### GitHub Pages
 
@@ -84,10 +92,11 @@ custom domain to `karaboga.dev` (this adds a `CNAME` file).
 | File | Purpose |
 |------|---------|
 | `DESIGN.md` | Visual system and interaction principles |
-| `index.html` | The page — markup, inline CSS, SEO metadata, JSON-LD |
+| `site.css` | The shared stylesheet: tokens, header, footer, shared components, document typography |
+| `index.html` | The home page — markup, its own page styles and script, SEO metadata, JSON-LD |
 | `404.html` | Themed not-found page |
 | `privacy.html` | Privacy policy, served at `/privacy` (site + SaaS Idea Scout Google OAuth) |
-| `notes/` | Notes index, notes, and their shared `notes.css` |
+| `notes/` | Notes index and notes |
 | `WRITING.md` | Rules and publishing checklist for notes |
 | `scripts/gsc.py`, `scripts/indexnow.sh` | Search Console gap/leak report, IndexNow ping |
 | `<key>.txt` | IndexNow ownership key, served from the root |
@@ -101,13 +110,17 @@ custom domain to `karaboga.dev` (this adds a `CNAME` file).
 
 ## Regenerate the OG image
 
-`og.png` is a 1200×630 render of `og.html`. After editing `og.html`, re-render
-and commit `og.png` — the `Dockerfile` `COPY`s it directly:
+`og.png` is a 1200×630 render of `og.html`. `og.html` is not deployed, so it
+cannot link `site.css`: it repeats the blueprint colours by hand, and loads the
+fonts from Google Fonts, so rendering needs a network connection. After editing
+it, re-render and commit `og.png` — the `Dockerfile` `COPY`s it directly:
 
 ```bash
-chrome --headless --window-size=1200,630 --force-device-scale-factor=1 \
-  --hide-scrollbars --virtual-time-budget=5000 \
+"${CHROME_PATH:-chrome}" --headless --window-size=1200,630 \
+  --force-device-scale-factor=1 --hide-scrollbars --virtual-time-budget=5000 \
   --screenshot=og.png "file://$PWD/og.html"
 ```
 
-On macOS, `chrome` is `/Applications/Google Chrome.app/Contents/MacOS/Google Chrome`.
+Any Chromium works; `CHROME_PATH` is the browser binary (Brave, Chromium, Chrome).
+Images are cached for 30 days, so a changed `og.png` reaches returning visitors
+and social crawlers late.

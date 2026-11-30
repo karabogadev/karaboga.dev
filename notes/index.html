@@ -10,7 +10,7 @@
     />
     <meta name="author" content="Cihat Karaboğa" />
     <link rel="canonical" href="https://karaboga.dev/notes/" />
-    <meta name="theme-color" id="theme-color" content="#0c0c0d" />
+    <meta name="theme-color" id="theme-color" content="#0d2038" />
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="karaboga.dev" />
@@ -30,9 +30,9 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Inter+Tight:wght@400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&family=Sofia+Sans+Semi+Condensed:wght@400..600&display=swap"
     />
-    <link rel="stylesheet" href="/notes/notes.css" />
+    <link rel="stylesheet" href="/site.css" />
 
     <script type="application/ld+json">
       {
@@ -79,24 +79,24 @@
               : "light";
         d.setAttribute("data-theme", theme);
         var meta = document.getElementById("theme-color");
-        if (meta) meta.content = theme === "dark" ? "#0c0c0d" : "#f6f6f3";
+        if (meta) meta.content = theme === "dark" ? "#0d2038" : "#f3f4f1";
       })();
     </script>
   </head>
   <body>
-    <header>
-      <div class="wrap">
+    <header class="site-header">
+      <div class="wrap header-inner">
         <a class="brand" href="/"
-          ><img src="/favicon.svg" alt="" width="22" height="22" />karaboga.dev</a
+          ><span class="brand-mark" aria-hidden="true"></span>karaboga.dev</a
         >
         <a class="crumb" href="/notes/" aria-current="page">Notes</a>
       </div>
     </header>
 
-    <main>
+    <main class="doc">
       <div class="wrap">
         <div class="intro">
-          <h1>Notes from <em class="it">real projects</em></h1>
+          <h1>Notes from real projects</h1>
           <p class="lead">
             Flutter, Dart and the tooling around them. Each note starts from
             something that happened in my work — what broke, what worked — with
@@ -134,11 +134,11 @@
       </div>
     </main>
 
-    <footer>
+    <footer class="site-footer">
       <div class="wrap">
         <div class="footer-inner">
-          <span>© 2026 Cihat Karaboğa</span>
-          <nav aria-label="Site">
+          <p class="footer-note">© 2026 Cihat Karaboğa</p>
+          <nav class="footer-links" aria-label="Site">
             <a href="/">Home</a
             ><a href="https://github.com/karabogadev" rel="me noopener">GitHub</a
             ><a href="mailto:cihat@karaboga.dev">cihat@karaboga.dev</a>
