@@ -9,6 +9,10 @@ everything measured, labelled or clickable is technical lettering; each project
 is shown as a fine-line drawing of how it works. The two themes are the two
 classic copies of one drawing: a blueline print and its blueprint.
 
+Text is sparse and static. No live readouts (a clock, a measurement), no
+numbering, no caption that repeats the text beside it: a small label has to
+tell the reader something the page does not already say.
+
 ## Two voices
 
 - **Newsreader is the voice.** Name, headings and body copy. It is a variable
@@ -16,7 +20,7 @@ classic copies of one drawing: a blueline print and its blueprint.
   body stays readable; keep `font-optical-sizing: auto`.
 - **Sofia Sans Semi Condensed is the lettering**, in the DIN tradition of
   drawing lettering. Navigation, the title strip, title blocks, figure labels,
-  dates, buttons, the colophon. Sentence case, tabular figures.
+  dates, buttons, the footer. Sentence case, tabular figures.
 - System monospace appears only for code in the notes.
 
 Never swap the roles. If something is a sentence the person would say, it is
@@ -50,30 +54,30 @@ felt, not seen.
 - Corners are square; controls get 2px.
 - 80rem wrap on a 12-column grid. The rule under the header is a ruler with one
   tick per column, and "Show grid" in the footer overlays the columns.
-- A dimension line (`.dim`) is `├── value ──┤`. Under the name it is exactly as
-  wide as the name is set, and the script writes that width in pixels.
+- A dimension line (`.dim`) is `├────────┤`. Under the name it is exactly as
+  wide as the name is set.
 
 ## Composition
 
 ```text
 [mark] karaboga.dev     Work  Notes  Experience  About  Contact    EN | TR  ◐
  ╵   ╵   ╵   ╵   ╵   ╵   ╵   ╵   ╵   ╵   ╵   ╵   ╵
-│ role │ place, local time │                        ● open to new projects │
+│ role │                                             ● open to new projects │
 
 Cihat                                       the mark as it is built:
 Karaboğa.                                   anchors, bézier handles,
-├────────────── 706 px ──────────────┤      axis, 72 × 66
+├────────────────────────────────────┤      axis, 72 × 66
 subtitle          lead, "Get in touch", work link
 
 Selected work ─────────────────────────────────────────── More on GitHub ↗
-┌ figure (8 columns) ────────────────────┐  Fig. 1  title, description,
+┌ figure (8 columns) ────────────────────┐  title, description,
 └────────────────────────────────────────┘  title block: type, year, built with
 Notes        date   title, summary
 Experience   year strip, dates   company, role, outcome
 About        one large statement, two supporting notes
 Stack        a parts list
 Contact      large question, large address + copy, alternate address
-colophon     ©, typefaces, links, Show grid
+footer       ©, links, Show grid
 ```
 
 Sections alternate between the margin layout (title in columns 1–3, content in
@@ -94,10 +98,10 @@ facts. A figure only draws what the text already says: no invented numbers.
   share a width, so down the page they read as one schedule. Add a cell when
   the calendar does.
 
-Labels are set in the figure's own units, so container queries step them up as
-a sheet narrows and drop the `.detail` ones. Labels that are words carry
-`data-i18n`; the rest are technical tokens that need no translation. Do not
-build a figure from `<use>`: rules like `.fig .h` do not reach inside it.
+Labels are few: technical tokens that need no translation (`USB`, `lib/`,
+`update(dt)`), never a repeat of the caption. They are set in the figure's own
+units, so container queries step them up as a sheet narrows. Do not build a
+figure from `<use>`: rules like `.fig .h` do not reach inside it.
 
 ## Motion
 
@@ -118,7 +122,7 @@ all of it. Nothing is hidden waiting for a script.
 ## Interaction and accessibility
 
 All content and links work without JavaScript; enhancement controls (language,
-theme, copy, clock, the pixel readout, Show grid) appear only with it. Links and
+theme, copy, Show grid) appear only with it. Links and
 controls get 44px targets, visible focus, and clear selected states. A plate's
 title is its link, stretched over the plate, so the link's name is the project.
 English and Turkish switch in place: the markup is English and every

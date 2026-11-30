@@ -359,36 +359,12 @@
     background: transparent;
     color: var(--ink);
   }
-  /* a dimension line: ├──── value ────┤ */
+  /* a dimension line: ├──────────┤ */
   .dim {
-    display: flex;
-    align-items: center;
-    font: 400 var(--t-caption) / 1 var(--lettering);
-    font-variant-numeric: tabular-nums;
-    letter-spacing: 0.03em;
-    color: var(--ink-3);
-    white-space: nowrap;
-  }
-  .dim::before,
-  .dim::after {
-    content: "";
-    flex: 1;
     height: 9px;
+    border-inline: 1px solid var(--line-strong);
     background: linear-gradient(var(--line-strong), var(--line-strong)) center /
       100% 1px no-repeat;
-  }
-  .dim::before {
-    border-left: 1px solid var(--line-strong);
-  }
-  .dim::after {
-    border-right: 1px solid var(--line-strong);
-  }
-  .dim-value {
-    margin-inline: 0.65rem;
-  }
-  /* no figure yet (or no script): the two halves meet as one line */
-  .dim-value:empty {
-    display: none;
   }
 
   /* ----- documents: notes and the privacy policy ----- */

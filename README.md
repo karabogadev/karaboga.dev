@@ -10,7 +10,7 @@ JSON-LD structured data, a sitemap and a manifest. Type is Newsreader for the
 text and Sofia Sans Semi Condensed for labels (Google Fonts), with system-font
 fallbacks. The design system is documented in `DESIGN.md`.
 
-Sections: introduction with a live Istanbul clock and a drawing of the mark,
+Sections: introduction with a drawing of the mark,
 selected work as four plates (an inline SVG figure and a title block each),
 notes, experience with a year strip, about, stack, and contact. Navigation stays
 visible on mobile. The figures are drawings of how each project works, not
@@ -42,8 +42,7 @@ matching key to the `STRINGS.tr` object — the English side is snapshotted from
 the markup at load, so it never needs a second dictionary.
 A keyed element is always a leaf: its text is replaced, so it cannot contain
 other elements. A phrase that carries emphasis is its own key on its own `<em>`,
-and a figure label that is a word is a keyed SVG `<text>`, so no translation
-ever needs markup.
+so no translation ever needs markup.
 
 ## Notes
 

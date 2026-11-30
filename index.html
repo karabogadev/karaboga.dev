@@ -344,7 +344,7 @@
         .hero-grid {
           align-items: start;
         }
-        /* the sheet's title strip: role, place and time, availability */
+        /* the sheet's title strip: role and availability */
         .hero-meta {
           grid-column: 1 / -1;
           display: flex;
@@ -367,11 +367,6 @@
           padding-right: 0;
           border-right: 0;
           border-left: 1px solid var(--line);
-        }
-        .clock {
-          margin-left: 0.6rem;
-          color: var(--ink-3);
-          font-variant-numeric: tabular-nums;
         }
         .status {
           display: flex;
@@ -461,13 +456,6 @@
           grid-column: 9 / 13;
           grid-row: 2 / span 2;
           container-type: inline-size;
-        }
-        .hero-fig figcaption {
-          max-width: 34ch;
-          margin-top: 0.9rem;
-          font: 400 var(--t-caption) / 1.45 var(--lettering);
-          letter-spacing: 0.02em;
-          color: var(--ink-3);
         }
 
         /* ---------- sections: a rule, a title in the margin, the content ---------- */
@@ -576,14 +564,7 @@
         .plate-cap {
           grid-column: 9 / 13;
         }
-        .plate-no {
-          font: 400 var(--t-caption) / 1 var(--lettering);
-          font-variant-numeric: tabular-nums;
-          letter-spacing: 0.04em;
-          color: var(--ink-3);
-        }
         .plate h3 {
-          margin-top: 0.55rem;
           font-size: var(--t-title);
           line-height: 1.1;
           letter-spacing: -0.02em;
@@ -734,7 +715,7 @@
           letter-spacing: -0.03em;
         }
         /* labels are set in the figure's own units, so they would shrink with
-           it: step them up as the sheet narrows and drop the fine print */
+           it: step them up as the sheet narrows */
         @container (max-width: 620px) {
           .fig text {
             font-size: 17px;
@@ -743,9 +724,6 @@
         @container (max-width: 480px) {
           .fig text {
             font-size: 21px;
-          }
-          .fig:not(.mark) .detail {
-            display: none;
           }
         }
         @container (max-width: 380px) {
@@ -782,9 +760,6 @@
         @container (max-width: 300px) {
           .fig.mark text {
             font-size: 6.4px;
-          }
-          .fig.mark .detail {
-            display: none;
           }
         }
         .i1 {
@@ -1216,16 +1191,16 @@
             display: block;
           }
           .hero-meta {
-            flex-direction: column;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            column-gap: 1.5rem;
             margin-bottom: 2.25rem;
-            border-bottom: 0;
           }
           .hero-meta > p,
           .hero-meta > .status {
             margin: 0;
-            padding: 0.6rem 0;
+            padding: 0.7rem 0;
             border: 0;
-            border-bottom: 1px solid var(--line);
           }
           .hero-fig {
             max-width: 17rem;
@@ -1371,10 +1346,6 @@
         <div class="wrap hero-grid">
           <div class="hero-meta">
             <p data-i18n="hero.eyebrow">Mobile Software Engineer</p>
-            <p>
-              <span data-i18n="hero.place">Istanbul, Türkiye</span
-              ><time class="clock" id="clock" hidden></time>
-            </p>
             <p class="status" data-i18n="hero.status">Open to new projects</p>
           </div>
           <div class="hero-name">
@@ -1384,10 +1355,8 @@
                 ><span>Karaboğa<span class="dot">.</span></span></span
               >
             </h1>
-            <!-- as wide as the name is set; the script writes the figure -->
-            <div class="dim" aria-hidden="true">
-              <span class="dim-value" id="name-width"></span>
-            </div>
+            <!-- a dimension line, exactly as wide as the name is set -->
+            <div class="dim" aria-hidden="true"></div>
           </div>
           <div class="hero-foot">
             <p class="hero-subtitle">
@@ -1415,7 +1384,7 @@
           <!-- the frontispiece: the mark as it is actually built. Geometry is
                favicon.svg's own path data: anchors, bézier handles, the axis
                of symmetry, and two dimensions in the icon's 100-unit square -->
-          <figure class="hero-fig">
+          <div class="hero-fig">
             <svg
               class="fig mark"
               viewBox="-18 -18 138 128"
@@ -1476,18 +1445,8 @@
                 <text x="50" y="-10.4" text-anchor="middle">72</text>
                 <text x="112.4" y="51.6">66</text>
               </g>
-              <g class="detail pop i11">
-                <text class="t-q" x="11" y="14" text-anchor="end">14, 17</text>
-                <text class="t-q" x="50" y="91.4" text-anchor="middle">
-                  50, 83
-                </text>
-              </g>
             </svg>
-            <figcaption data-i18n="hero.fig">
-              The mark, drawn from its own SVG path. Karaboğa is Turkish for
-              “black bull”.
-            </figcaption>
-          </figure>
+          </div>
         </div>
       </section>
 
@@ -1519,8 +1478,9 @@
           <!-- Each project is a plate: a figure of how the thing works, and a
                title block. Figures are decorative (the caption carries the
                facts) and show only what the text beside them already says.
-               Classes: .draw strokes are drawn on, .pop fades in after them,
-               .detail is dropped on narrow sheets, .iN is the stagger. -->
+               Labels are few and never repeat the caption. Classes: .draw
+               strokes are drawn on, .pop fades in after them, .iN is the
+               stagger. -->
           <ol class="plates">
             <li class="plate">
               <div class="plate-fig">
@@ -1555,14 +1515,6 @@
                   <path class="f pop i5" d="M348 210l-11-4.5v9Z" />
                   <path class="flow" d="M212 210h126" />
                   <text class="pop i4" x="275" y="197" text-anchor="middle">USB</text>
-                  <text
-                    class="t-q detail pop i4"
-                    x="275"
-                    y="233"
-                    text-anchor="middle"
-                    data-i18n="fig.rate"
-                    >full frame rate</text
-                  >
                   <text x="358" y="56">Mac</text>
                   <path
                     class="o b draw i4"
@@ -1587,19 +1539,9 @@
                       d="M30.5 217a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0ZM54.5 217a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0ZM78.5 217a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0Z"
                     />
                   </g>
-                  <g class="detail pop i8">
-                    <circle class="f" cx="363" cy="382" r="4" />
-                    <text x="374" y="387" data-i18n="fig.record">Record</text>
-                    <rect class="o" x="440" y="376" width="13" height="10" rx="1.5" />
-                    <text x="461" y="387" data-i18n="fig.shot">Screenshot</text>
-                    <circle class="f" cx="566" cy="381" r="2" />
-                    <circle class="o" cx="566" cy="381" r="6" />
-                    <text x="580" y="387" data-i18n="fig.touch">Touch</text>
-                  </g>
                 </svg>
               </div>
               <div class="plate-cap">
-                <p class="plate-no"><span data-i18n="work.fig">Fig.</span> 1</p>
                 <h3>
                   <a
                     href="https://mirro.tech"
@@ -1680,16 +1622,9 @@
                     <text x="378" y="215">domain</text>
                     <text x="378" y="301">data</text>
                   </g>
-                  <g class="detail pop i7">
-                    <text class="t-q" x="630" y="129" text-anchor="end">BLoC</text>
-                    <text class="t-q" x="630" y="301" text-anchor="end">
-                      Hive CE
-                    </text>
-                  </g>
                 </svg>
               </div>
               <div class="plate-cap">
-                <p class="plate-no"><span data-i18n="work.fig">Fig.</span> 2</p>
                 <h3>
                   <a
                     href="https://github.com/karabogadev/flutter_app_boilerplate"
@@ -1767,7 +1702,6 @@
                 </svg>
               </div>
               <div class="plate-cap">
-                <p class="plate-no"><span data-i18n="work.fig">Fig.</span> 3</p>
                 <h3>
                   <a
                     href="https://github.com/karabogadev/traffic_racer"
@@ -1851,15 +1785,9 @@
                   </g>
                   <path class="o pop i9" d="M512 160h48v48h-48Z" />
                   <path class="f pop i9" d="M576 160h48v48h-48Z" />
-                  <g class="detail pop i10">
-                    <text class="t-q" x="512" y="252">index.html</text>
-                    <text class="t-q" x="512" y="276">site.css</text>
-                    <text class="t-q" x="512" y="312">12 col</text>
-                  </g>
                 </svg>
               </div>
               <div class="plate-cap">
-                <p class="plate-no"><span data-i18n="work.fig">Fig.</span> 4</p>
                 <h3>
                   <a
                     href="https://github.com/karabogadev/karaboga.dev"
@@ -2201,10 +2129,7 @@
     <footer class="site-footer">
       <div class="wrap">
         <div class="footer-inner">
-          <p class="footer-note" data-i18n="footer.note">
-            © 2026 Cihat Karaboğa. Set in Newsreader and Sofia Sans. No build
-            step.
-          </p>
+          <p class="footer-note">© 2026 Cihat Karaboğa</p>
           <nav
             class="footer-links"
             data-i18n-label="a11y.social"
@@ -2339,7 +2264,6 @@
             "nav.about": "Hakkımda",
             "nav.contact": "İletişim",
             "hero.eyebrow": "Mobil Yazılım Mühendisi",
-            "hero.place": "İstanbul, Türkiye",
             "hero.status": "Yeni projelere açığım",
             "hero.subtitle.a": "Özenle tasarlanmış uygulamalar,",
             "hero.subtitle.b": "sağlam mühendislik.",
@@ -2347,20 +2271,13 @@
               "Fikirleri hızlı ve güvenilir mobil deneyimlere dönüştürüyorum. 5+ yıldır Flutter ve Dart ile ilk satır koddan mağaza yayınına kadar geliştiriyorum.",
             "hero.cta1": "İletişime geç",
             "hero.work": "Projelerimi keşfet",
-            "hero.fig":
-              "İşaret, kendi SVG yolundan çizildi. Soyadındaki kara boğa.",
             "work.title": "Seçili projeler",
             "work.intro":
               "Açık kaynak projeler, denemeler ve kendi imzamı taşıyan işler.",
             "work.more": "GitHub’da daha fazlası",
-            "work.fig": "Şek.",
             "work.type": "Tür",
             "work.year": "Yıl",
             "work.built": "Teknoloji",
-            "fig.rate": "tam kare hızı",
-            "fig.record": "Kayıt",
-            "fig.shot": "Ekran görüntüsü",
-            "fig.touch": "Dokunma",
             "work.1.category": "macOS uygulaması",
             "work.1.desc":
               "iPhone ve iPad ekranın, USB üzerinden tam kare hızıyla Mac’inde. Kayıt al, ekran görüntüsü çek, dokunarak kontrol et.",
@@ -2418,8 +2335,6 @@
               "Yeni bir uygulama, zor bir problem ya da sadece bir merhaba. Konuşalım.",
             "contact.copy": "Adresi kopyala",
             "contact.alternative": "Ayrıca şu adresten ulaşabilirsin:",
-            "footer.note":
-              "© 2026 Cihat Karaboğa. Newsreader ve Sofia Sans ile dizildi. Build adımı yok.",
             "footer.grid": "Izgarayı göster",
             "footer.top": "Başa dön",
             "footer.privacy": "Gizlilik",
@@ -2494,25 +2409,6 @@
         });
 
         applyLang(html.getAttribute("data-lang") || "en");
-
-        /* ---------- Istanbul local time ---------- */
-        var clock = document.getElementById("clock");
-        try {
-          var timeFormat = new Intl.DateTimeFormat("en-GB", {
-            timeZone: "Europe/Istanbul",
-            hour: "2-digit",
-            minute: "2-digit",
-            hour12: false,
-          });
-          var tick = function () {
-            var now = timeFormat.format(new Date());
-            clock.textContent = now;
-            clock.setAttribute("datetime", now);
-          };
-          tick();
-          clock.hidden = false;
-          setInterval(tick, 20000);
-        } catch (_) {}
 
         /* ---------- copy email ---------- */
         document
@@ -2602,18 +2498,6 @@
     <script>
       (function () {
         var calm = window.matchMedia("(prefers-reduced-motion: reduce)");
-
-        /* ---------- the name, measured ---------- */
-        var name = document.querySelector(".hero-name");
-        var readout = document.getElementById("name-width");
-        // reports once on observe, then on every change of width, including
-        // the one when the web font swaps in
-        if (name && readout && "ResizeObserver" in window) {
-          new ResizeObserver(function () {
-            readout.textContent =
-              Math.round(name.getBoundingClientRect().width) + " px";
-          }).observe(name);
-        }
 
         /* ---------- plates draw themselves as they scroll in ----------
          Only figures still below the fold are armed (undrawn), so nothing on
