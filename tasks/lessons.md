@@ -51,3 +51,17 @@ görünmez kalır ve bu sessiz bir hatadır.
   bak: 480px altı için yazılan kural, hiç 480px olmayan kapta her zaman geçerlidir.
 - Figür de bir iddiadır. Şerit sayısı gibi "çizerken uydurulan" ayrıntı, metindeki
   rakam kadar kaynağından doğrulanır (bkz. "Yazılara konan iddialar").
+
+## Sofistike, daha çok yazı demek değil
+
+2026-11-30: "Çok sofistike" isteğine zanaat gösterisi sayılabilecek küçük
+metinler eklendi (canlı saat, piksel sayacı, figür alt yazısı, "Fig. N",
+figür içi ikincil etiketler). Cihat canlıyı görünce hepsini "gereksiz" bulup
+kaldırttı. Kural:
+
+- Küçük bir etiket eklemeden önce sor: sayfa bunu zaten söylüyor mu? Yanındaki
+  metni tekrar ediyorsa ya da yalnızca süsse ekleme.
+- Canlı değişen metin (saat, ölçüm) varsayılan olarak yok. Hareketli süs,
+  metin değil çizgi olmalı.
+- Mobilde hero'da isimden önce birden fazla satır meta olmamalı.
+

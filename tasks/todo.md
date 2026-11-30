@@ -45,8 +45,8 @@ iki tema aynı paftanın iki kopyasıdır (blueline / blueprint).
 - [x] JS kapalı, reduced-motion, güvenlik ağı, klavye, kopyalama, tema/dil kalıcılığı
 - [x] i18n anahtar kapsamı, kontrast (AA), JSON-LD, manifest, iç linkler
 - [x] `git diff` ile `<head>` SEO alanları ve mevcut `STRINGS.tr` değerleri
-- [ ] Docker imajı **derlenmedi** (daemon kapalıydı). Yerine statik denetim yapıldı;
-      deploy'dan sonra `/site.css` 200 ve derin bir 404 URL'i elle kontrol edilmeli
+- [x] Docker imajı yerelde derlenmedi (daemon kapalıydı); push sonrası canlıda
+      doğrulandı: `/site.css` 200 + gzip, temiz URL'ler, derin 404 stilli, özel dosyalar 404
 - [x] Üç code-reviewer ajanı
 
 ## Review
@@ -76,8 +76,16 @@ iki tema aynı paftanın iki kopyasıdır (blueline / blueprint).
 **Bilinçli olarak yapılmayanlar:**
 - 12 satır içi ok/kopyala ikonu mask token'ına taşınmadı (−85 satır olurdu; ikonlar
   eskiden beri böyle, ayrı bir temizlik işi).
-- Docker imajı derlenmedi, Safari ve Firefox'ta çalıştırılmadı.
+- Gerçek Safari ve fiziksel cihazda denenmedi (Playwright WebKit ve Firefox koşuldu).
 - `WRITING.md:48` hâlâ var olmayan `notes/_template.html`'e işaret ediyor (eskiden kalma).
+
+**Cihat'ın düzeltmesi (aynı gün, canlıyı gördükten sonra):** "Yazıları daha da
+sabitleştir, gereksiz birçok metni kaldır: saat, İstanbul vs." Kaldırılanlar:
+canlı saat ve "İstanbul, Türkiye", ismin altındaki piksel sayacı (Safari'de
+`ResizeObserver loop` hatası da veriyordu), işaretin alt yazısı ve koordinatları,
+"Fig. N" satırları, figürlerde metni tekrar eden etiketler (tam kare hızı, kayıt,
+ekran görüntüsü, dokunma, BLoC, Hive CE, index.html, site.css, 12 col) ve
+kolofondaki yazı tipi cümlesi. Künye şeridi rol + müsaitlik olarak kaldı.
 
 **Cihat'ın bilmesi gerekenler:**
 - "Tek dosya index.html" kimliği bitti; `README.md` ve `DESIGN.md` buna göre yazıldı.
