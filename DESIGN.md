@@ -9,9 +9,10 @@ everything measured, labelled or clickable is technical lettering; each project
 is shown as a fine-line drawing of how it works. The two themes are the two
 classic copies of one drawing: a blueline print and its blueprint.
 
-Text is sparse and static. No live readouts (a clock, a measurement), no
-numbering, no caption that repeats the text beside it: a small label has to
-tell the reader something the page does not already say.
+Text is sparse and static. A section is its title and its content: no
+taglines, no introductions, no status lines. No live readouts (a clock, a
+measurement), no numbering, no caption that repeats the text beside it. A small
+label has to tell the reader something the page does not already say.
 
 ## Two voices
 
@@ -19,7 +20,7 @@ tell the reader something the page does not already say.
   font with an optical-size axis, so the name is sharp at display size and the
   body stays readable; keep `font-optical-sizing: auto`.
 - **Sofia Sans Semi Condensed is the lettering**, in the DIN tradition of
-  drawing lettering. Navigation, the title strip, title blocks, figure labels,
+  drawing lettering. Navigation, title blocks, figure labels,
   dates, buttons, the footer. Sentence case, tabular figures.
 - System monospace appears only for code in the notes.
 
@@ -39,8 +40,8 @@ inside a sentence (the term being defined, *boring releases*), not decoration.
 | `--red` (redline) | `#c7372b` | `#ff8872` |
 
 Redline is rare: the period after the name, the year a role is still running,
-the current nav item, selection, the grid overlay. The availability dot keeps a
-semantic green (`--ok`). Every text token passes WCAG AA on its ground. A faint
+the current nav item, selection, the grid overlay. A semantic green (`--ok`)
+confirms a copy. Every text token passes WCAG AA on its ground. A faint
 paper grain (an inline SVG noise tile) sits in the page background; it should be
 felt, not seen.
 
@@ -62,12 +63,10 @@ felt, not seen.
 ```text
 [mark] karaboga.dev     Work  Notes  Experience  About  Contact    EN | TR  ◐
  ╵   ╵   ╵   ╵   ╵   ╵   ╵   ╵   ╵   ╵   ╵   ╵   ╵
-│ role │                                             ● open to new projects │
-
 Cihat                                       the mark as it is built:
 Karaboğa.                                   anchors, bézier handles,
 ├────────────────────────────────────┤      axis, 72 × 66
-subtitle          lead, "Get in touch", work link
+lead, "Get in touch", work link
 
 Selected work ─────────────────────────────────────────── More on GitHub ↗
 ┌ figure (8 columns) ────────────────────┐  title, description,

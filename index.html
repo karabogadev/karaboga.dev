@@ -339,48 +339,10 @@
 
         /* ---------- hero ---------- */
         .hero {
-          padding-bottom: clamp(4.5rem, 11vh, 8rem);
+          padding-block: clamp(2.25rem, 7vh, 4.25rem) clamp(4.5rem, 11vh, 8rem);
         }
         .hero-grid {
           align-items: start;
-        }
-        /* the sheet's title strip: role and availability */
-        .hero-meta {
-          grid-column: 1 / -1;
-          display: flex;
-          margin-bottom: clamp(2.25rem, 7vh, 4.25rem);
-          border-bottom: 1px solid var(--line);
-          font: 400 var(--t-label) / 1.3 var(--lettering);
-          letter-spacing: 0.01em;
-          color: var(--ink-2);
-          animation: settle 1s 0.35s var(--ease) backwards;
-        }
-        .hero-meta > p {
-          padding: 0.85rem 1.5rem;
-          border-right: 1px solid var(--line);
-        }
-        .hero-meta > p:first-child {
-          padding-left: 0;
-        }
-        .hero-meta > .status {
-          margin-left: auto;
-          padding-right: 0;
-          border-right: 0;
-          border-left: 1px solid var(--line);
-        }
-        .status {
-          display: flex;
-          align-items: center;
-          gap: 0.6rem;
-        }
-        .status::before {
-          content: "";
-          width: 6px;
-          height: 6px;
-          flex-shrink: 0;
-          border-radius: 50%;
-          background: var(--ok);
-          animation: breathe 2.8s ease-in-out infinite;
         }
         /* shrink-wraps the name, so the dimension line under it is exactly
            as wide as the name is set */
@@ -417,31 +379,17 @@
         }
         .hero-foot {
           grid-column: 1 / 9;
-          display: grid;
-          grid-template-columns: repeat(8, minmax(0, 1fr));
-          column-gap: var(--gutter);
-          margin-top: clamp(2.25rem, 6vh, 4rem);
+          margin-top: clamp(2rem, 5vh, 3.25rem);
           animation: settle 1s 0.45s var(--ease) backwards;
         }
-        .hero-subtitle {
-          grid-column: 1 / 5;
-          max-width: 15ch;
-          font-size: clamp(1.45rem, 2.1vw, 1.85rem);
-          line-height: 1.16;
-          letter-spacing: -0.02em;
-          text-wrap: balance;
-        }
-        .hero-subtitle em,
         .contact-title em {
           font-style: normal;
         }
-        .hero-side {
-          grid-column: 5 / 9;
-        }
         .lead {
-          max-width: 40ch;
+          max-width: 42ch;
+          font-size: var(--t-lead);
+          line-height: 1.5;
           color: var(--ink-2);
-          line-height: 1.55;
           text-wrap: pretty;
         }
         .cta {
@@ -454,7 +402,7 @@
         /* the frontispiece */
         .hero-fig {
           grid-column: 9 / 13;
-          grid-row: 2 / span 2;
+          grid-row: 1 / span 2;
           container-type: inline-size;
         }
 
@@ -491,15 +439,6 @@
           line-height: 1.1;
           letter-spacing: -0.02em;
         }
-        .aside p:not(.label),
-        .work-head p {
-          max-width: 27ch;
-          margin-top: 0.7rem;
-          font-size: var(--t-small);
-          line-height: 1.5;
-          color: var(--ink-2);
-          text-wrap: pretty;
-        }
         .aside .link {
           margin-top: 0.5rem;
         }
@@ -511,11 +450,6 @@
         }
         .work-head h2 {
           grid-column: 1 / 4;
-        }
-        .work-head p {
-          grid-column: 4 / 10;
-          max-width: 44ch;
-          margin-top: 0;
         }
         .work-head .link {
           grid-column: 10 / 13;
@@ -792,9 +726,6 @@
         .i10 {
           --i: 10;
         }
-        .i11 {
-          --i: 11;
-        }
 
         /* ---------- experience ---------- */
         .xp-list {
@@ -940,11 +871,6 @@
           letter-spacing: -0.03em;
           text-wrap: balance;
         }
-        .contact-desc {
-          max-width: 40ch;
-          margin-top: 1.25rem;
-          color: var(--ink-2);
-        }
         .email-main {
           display: flex;
           flex-wrap: wrap;
@@ -1079,11 +1005,6 @@
             transform: scaleX(0);
           }
         }
-        @keyframes breathe {
-          50% {
-            opacity: 0.35;
-          }
-        }
         @keyframes flow {
           to {
             stroke-dashoffset: -24;
@@ -1171,12 +1092,6 @@
             max-width: 34rem;
             margin-top: 1.25rem;
           }
-          .hero-foot {
-            display: block;
-          }
-          .hero-side {
-            margin-top: 1.5rem;
-          }
         }
         @media (max-width: 760px) {
           html {
@@ -1190,18 +1105,6 @@
           .work-head {
             display: block;
           }
-          .hero-meta {
-            flex-wrap: wrap;
-            justify-content: space-between;
-            column-gap: 1.5rem;
-            margin-bottom: 2.25rem;
-          }
-          .hero-meta > p,
-          .hero-meta > .status {
-            margin: 0;
-            padding: 0.7rem 0;
-            border: 0;
-          }
           .hero-fig {
             max-width: 17rem;
             margin-top: 3.25rem;
@@ -1209,11 +1112,6 @@
           .aside {
             position: static;
             margin-bottom: 2rem;
-          }
-          .aside p:not(.label),
-          .work-head p {
-            max-width: 44ch;
-            margin-top: 0.7rem;
           }
           .work-head {
             margin-bottom: 0.5rem;
@@ -1344,10 +1242,6 @@
     <main id="main" tabindex="-1">
       <section class="hero" aria-labelledby="name">
         <div class="wrap hero-grid">
-          <div class="hero-meta">
-            <p data-i18n="hero.eyebrow">Mobile Software Engineer</p>
-            <p class="status" data-i18n="hero.status">Open to new projects</p>
-          </div>
           <div class="hero-name">
             <h1 id="name">
               <span class="line"><span>Cihat</span></span>
@@ -1359,26 +1253,20 @@
             <div class="dim" aria-hidden="true"></div>
           </div>
           <div class="hero-foot">
-            <p class="hero-subtitle">
-              <span data-i18n="hero.subtitle.a">Thoughtful apps,</span>
-              <em data-i18n="hero.subtitle.b">solid engineering.</em>
+            <p class="lead" data-i18n="hero.lead">
+              I turn ideas into fast, reliable mobile experiences. 5+ years
+              building with Flutter and Dart, from the first line of code to
+              the App Store.
             </p>
-            <div class="hero-side">
-              <p class="lead" data-i18n="hero.lead">
-                I turn ideas into fast, reliable mobile experiences. 5+ years
-                building with Flutter and Dart, from the first line of code to
-                the App Store.
-              </p>
-              <div class="cta">
-                <a
-                  class="btn"
-                  href="mailto:cihat@karaboga.dev"
-                  data-i18n="hero.cta1"
-                  >Get in touch</a
-                ><a class="link" href="#work" data-i18n="hero.work"
-                  >Explore my work</a
-                >
-              </div>
+            <div class="cta">
+              <a
+                class="btn"
+                href="mailto:cihat@karaboga.dev"
+                data-i18n="hero.cta1"
+                >Get in touch</a
+              ><a class="link" href="#work" data-i18n="hero.work"
+                >Explore my work</a
+              >
             </div>
           </div>
           <!-- the frontispiece: the mark as it is actually built. Geometry is
@@ -1454,9 +1342,6 @@
         <div class="wrap grid">
           <div class="work-head">
             <h2 id="work-title" data-i18n="work.title">Selected work</h2>
-            <p data-i18n="work.intro">
-              Open-source projects, experiments, and things I make my own.
-            </p>
             <a
               class="link"
               href="https://github.com/karabogadev?tab=repositories"
@@ -1837,10 +1722,6 @@
         <div class="wrap grid">
           <div class="aside">
             <h2 id="notes-title" data-i18n="notes.title">Notes</h2>
-            <p data-i18n="notes.intro">
-              Write-ups from real projects: what broke, what worked, and the
-              code.
-            </p>
             <a class="link" href="/notes/" data-i18n="notes.more">All notes</a>
           </div>
           <!-- latest three, newest first; notes are English-only -->
@@ -1885,10 +1766,6 @@
         <div class="wrap grid">
           <div class="aside">
             <h2 id="experience-title" data-i18n="xp.title">Experience</h2>
-            <p data-i18n="xp.intro">
-              From the first architecture decision to the next release. Taking
-              ownership, every step of the way.
-            </p>
             <a
               class="link"
               href="https://www.linkedin.com/in/karabogadev/"
@@ -2050,10 +1927,6 @@
               <span data-i18n="contact.title.a">Have something</span>
               <em data-i18n="contact.title.b">in mind?</em>
             </h2>
-            <p class="contact-desc" data-i18n="contact.desc">
-              A new app, a tricky problem, or just a hello. I'd love to hear
-              about it.
-            </p>
             <div class="email-main">
               <a
                 class="email-link"
@@ -2263,17 +2136,11 @@
             "nav.experience": "Deneyim",
             "nav.about": "Hakkımda",
             "nav.contact": "İletişim",
-            "hero.eyebrow": "Mobil Yazılım Mühendisi",
-            "hero.status": "Yeni projelere açığım",
-            "hero.subtitle.a": "Özenle tasarlanmış uygulamalar,",
-            "hero.subtitle.b": "sağlam mühendislik.",
             "hero.lead":
               "Fikirleri hızlı ve güvenilir mobil deneyimlere dönüştürüyorum. 5+ yıldır Flutter ve Dart ile ilk satır koddan mağaza yayınına kadar geliştiriyorum.",
             "hero.cta1": "İletişime geç",
             "hero.work": "Projelerimi keşfet",
             "work.title": "Seçili projeler",
-            "work.intro":
-              "Açık kaynak projeler, denemeler ve kendi imzamı taşıyan işler.",
             "work.more": "GitHub’da daha fazlası",
             "work.type": "Tür",
             "work.year": "Yıl",
@@ -2291,12 +2158,8 @@
             "work.4.desc":
               "İnternette sade ve hızlı bir kişisel alan. İki dil, iki tema ve ayrıntılara gösterilen özen.",
             "notes.title": "Notlar",
-            "notes.intro":
-              "Gerçek projelerden yazılar: ne bozuldu, ne işe yaradı ve kodu. Notlar İngilizce.",
             "notes.more": "Tüm notlar",
             "xp.title": "Deneyim",
-            "xp.intro":
-              "İlk mimari karardan bir sonraki sürüme kadar. Her adımda sorumluluk alarak.",
             "xp.more": "LinkedIn profilime göz at",
             "xp.1.when": "2025 — Halen",
             "xp.1.role": "Mobil Geliştirici",
@@ -2331,8 +2194,6 @@
             "stack.5": "Sürüm & test",
             "contact.title.a": "Aklında bir",
             "contact.title.b": "proje mi var?",
-            "contact.desc":
-              "Yeni bir uygulama, zor bir problem ya da sadece bir merhaba. Konuşalım.",
             "contact.copy": "Adresi kopyala",
             "contact.alternative": "Ayrıca şu adresten ulaşabilirsin:",
             "footer.grid": "Izgarayı göster",
