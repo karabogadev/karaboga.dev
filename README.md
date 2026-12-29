@@ -11,7 +11,7 @@ text and Sofia Sans Semi Condensed for labels (Google Fonts), with system-font
 fallbacks. The design system is documented in `DESIGN.md`.
 
 Sections: introduction with a drawing of the mark,
-selected work as four plates (an inline SVG figure and a title block each),
+selected work as plates (an inline SVG figure and a title block each),
 notes, experience with a year strip, about, stack, and contact. Navigation stays
 visible on mobile. The figures are drawings of how each project works, not
 product screenshots, and they show on every device.

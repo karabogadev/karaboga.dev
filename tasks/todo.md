@@ -1,3 +1,13 @@
+# karaboga.dev — İki plakanın kaldırılması
+
+**İstek (Cihat, 2026-12-29):** Traffic Racer ve karaboga.dev plakalarını kaldır.
+
+- [x] İki plaka, çevirileri ve yalnızca onların kullandığı stiller silindi
+- [x] `DESIGN.md`, `README.md`, `dateModified` ve sitemap `lastmod` güncellendi
+- [x] Headless Brave ile 6 genişlik × EN/TR × açık/koyu, JS kapalı, reduced motion
+
+---
+
 # karaboga.dev — "Mühendislik monografı" yeniden tasarımı
 
 **İstek:** "Tasarımı çok sofistike hale getir."

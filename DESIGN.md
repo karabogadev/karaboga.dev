@@ -90,9 +90,7 @@ facts. A figure only draws what the text already says: no invented numbers.
 - **Frontispiece**: the bull mark from `favicon.svg`, in the icon's own
   100-unit square, with its real path anchors and bézier handles.
 - **Plates**: mirro (iPhone → USB → Mac window), Flutter App Boilerplate (the
-  `lib/` tree and the three layers, dependencies pointing at the domain),
-  Traffic Racer (the road in plan, the Flame loop), karaboga.dev (the page as a
-  sheet with its twelve columns).
+  `lib/` tree and the three layers, dependencies pointing at the domain).
 - **Year strip**: six cells, 2021 to 2026, above each role's dates. The strips
   share a width, so down the page they read as one schedule. Add a cell when
   the calendar does.

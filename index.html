@@ -109,7 +109,7 @@
               "@id": "https://karaboga.dev/#primaryimage"
             },
             "dateCreated": "2026-05-19",
-            "dateModified": "2026-11-30",
+            "dateModified": "2026-12-29",
             "inLanguage": "en"
           },
           {
@@ -443,7 +443,7 @@
           margin-top: 0.5rem;
         }
 
-        /* ---------- work: four plates ---------- */
+        /* ---------- work: the plates ---------- */
         .work-head {
           grid-column: 1 / -1;
           align-items: end;
@@ -607,9 +607,6 @@
         .fig .ft {
           fill: var(--fig-tint);
         }
-        .fig .fred {
-          fill: var(--red);
-        }
         .fig .hatch {
           fill: url(#hatch);
           stroke: none;
@@ -618,12 +615,6 @@
           fill: var(--ground);
           stroke: var(--fig);
           stroke-width: 1.5;
-        }
-        .fig .lane {
-          fill: none;
-          stroke: var(--fig-soft);
-          stroke-width: 1.5;
-          stroke-dasharray: 22 18;
         }
         /* a signal that only runs while the plate is hovered or focused */
         .fig .flow {
@@ -638,15 +629,6 @@
           stroke: none;
           font-size: 14px;
           letter-spacing: 0.05em;
-        }
-        .fig .t-q {
-          fill: var(--ink-3);
-        }
-        .fig text.fig-name {
-          fill: var(--ink);
-          font-family: var(--serif);
-          font-size: 46px;
-          letter-spacing: -0.03em;
         }
         /* labels are set in the figure's own units, so they would shrink with
            it: step them up as the sheet narrows */
@@ -1010,11 +992,6 @@
             stroke-dashoffset: -24;
           }
         }
-        @keyframes lane {
-          to {
-            stroke-dashoffset: -40;
-          }
-        }
         @keyframes expose {
           from {
             clip-path: inset(0 100% 0 0);
@@ -1053,10 +1030,6 @@
         .plate:focus-within .flow {
           opacity: 1;
           animation: flow 0.9s linear infinite;
-        }
-        .plate:hover .lane,
-        .plate:focus-within .lane {
-          animation: lane 0.8s linear infinite;
         }
         /* changing theme exposes the new sheet over the old one */
         ::view-transition-old(root),
@@ -1552,168 +1525,6 @@
                 </p>
               </div>
             </li>
-            <li class="plate">
-              <div class="plate-fig">
-                <svg
-                  class="fig"
-                  viewBox="0 0 720 420"
-                  aria-hidden="true"
-                >
-                  <path class="ft" d="M132 0h240v420H132Z" />
-                  <path class="o b draw" pathLength="1" d="M132-10v440" />
-                  <path class="o b draw i1" pathLength="1" d="M372-10v440" />
-                  <path class="lane pop i2" d="M212-10v440M292-10v440" />
-                  <g class="o pop i3">
-                    <rect x="154" y="70" width="36" height="66" rx="8" />
-                    <rect x="314" y="150" width="36" height="66" rx="8" />
-                  </g>
-                  <rect class="hatch pop i4" x="234" y="290" width="36" height="66" rx="8" />
-                  <rect class="o b pop i4" x="234" y="290" width="36" height="66" rx="8" />
-                  <path class="o pop i5" d="M252 276v-28" />
-                  <path class="f pop i5" d="M252 238l-5 10h10Z" />
-                  <path class="o draw i4" pathLength="1" d="M548 132a78 78 0 0 1 0 156" />
-                  <path class="o draw i6" pathLength="1" d="M548 288a78 78 0 0 1 0-156" />
-                  <path class="flow" d="M548 132a78 78 0 0 1 0 156 78 78 0 0 1 0-156" />
-                  <path class="f pop i7" d="M626 217l-5-10h10ZM470 203l-5 10h10Z" />
-                  <g class="node pop i7">
-                    <circle cx="548" cy="132" r="4.5" />
-                    <circle cx="548" cy="288" r="4.5" />
-                  </g>
-                  <g class="pop i8">
-                    <text x="548" y="112" text-anchor="middle">update(dt)</text>
-                    <text x="548" y="320" text-anchor="middle">render(canvas)</text>
-                    <text class="t-q" x="548" y="215" text-anchor="middle">Flame</text>
-                  </g>
-                </svg>
-              </div>
-              <div class="plate-cap">
-                <h3>
-                  <a
-                    href="https://github.com/karabogadev/traffic_racer"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    >Traffic Racer</a
-                  >
-                </h3>
-                <p class="plate-desc" data-i18n="work.3.desc">
-                  An endless road, built with Flutter. Exploring real-time
-                  gameplay and the Flame game engine.
-                </p>
-                <dl class="tb">
-                  <div>
-                    <dt data-i18n="work.type">Type</dt>
-                    <dd data-i18n="work.3.category">Game development</dd>
-                  </div>
-                  <div>
-                    <dt data-i18n="work.year">Year</dt>
-                    <dd>2025</dd>
-                  </div>
-                  <div>
-                    <dt data-i18n="work.built">Built with</dt>
-                    <dd>Flutter, Flame, Dart</dd>
-                  </div>
-                </dl>
-                <p class="plate-link" aria-hidden="true">
-                  GitHub
-                  <svg
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.8"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  >
-                    <path d="M7 17 17 7M8 7h9v9" />
-                  </svg>
-                </p>
-              </div>
-            </li>
-            <li class="plate">
-              <div class="plate-fig">
-                <svg
-                  class="fig"
-                  viewBox="0 0 720 420"
-                  aria-hidden="true"
-                >
-                  <g class="ft pop i3">
-                    <rect x="88" y="88" width="23" height="272" />
-                    <rect x="119" y="88" width="23" height="272" />
-                    <rect x="150" y="88" width="23" height="272" />
-                    <rect x="181" y="88" width="23" height="272" />
-                    <rect x="212" y="88" width="23" height="272" />
-                    <rect x="243" y="88" width="23" height="272" />
-                    <rect x="274" y="88" width="23" height="272" />
-                    <rect x="305" y="88" width="23" height="272" />
-                    <rect x="336" y="88" width="23" height="272" />
-                    <rect x="367" y="88" width="23" height="272" />
-                    <rect x="398" y="88" width="23" height="272" />
-                    <rect x="429" y="88" width="23" height="272" />
-                  </g>
-                  <path class="o b draw" pathLength="1" d="M72 40h396v336H72Z" />
-                  <path class="h pop i2" d="M72 72h396M330 56h22M362 56h22M394 56h22M426 56h26" />
-                  <path class="f pop i2" d="M88 51h11v10H88Z" />
-                  <text class="fig-name pop i4" x="88" y="150">Cihat</text>
-                  <text class="fig-name pop i4" x="88" y="194">
-                    Karaboğa<tspan class="fred">.</tspan>
-                  </text>
-                  <path class="h pop i5" d="M88 214h196M88 209v10M284 209v10" />
-                  <path class="h pop i6" d="M88 246h240v50H88ZM88 308h240v50H88Z" />
-                  <path class="h pop i6" d="M344 256h108M344 270h84M344 318h108M344 332h70" />
-                  <path class="h pop i7" d="M88 396h364M88 390v12M452 390v12" />
-                  <path class="flow" d="M88 396h364" />
-                  <text class="pop i7" x="270" y="414" text-anchor="middle">80rem</text>
-                  <path class="h d pop i8" d="M468 114h36M468 184h36" />
-                  <path class="o pop i8" d="M512 96h112v36H512ZM568 96v36" />
-                  <g class="pop i8">
-                    <text x="540" y="119" text-anchor="middle">EN</text>
-                    <text x="596" y="119" text-anchor="middle">TR</text>
-                  </g>
-                  <path class="o pop i9" d="M512 160h48v48h-48Z" />
-                  <path class="f pop i9" d="M576 160h48v48h-48Z" />
-                </svg>
-              </div>
-              <div class="plate-cap">
-                <h3>
-                  <a
-                    href="https://github.com/karabogadev/karaboga.dev"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    >karaboga.dev</a
-                  >
-                </h3>
-                <p class="plate-desc" data-i18n="work.4.desc">
-                  A small, fast home on the web. Two languages, two themes, and
-                  an emphasis on the details.
-                </p>
-                <dl class="tb">
-                  <div>
-                    <dt data-i18n="work.type">Type</dt>
-                    <dd data-i18n="work.4.category">Personal website</dd>
-                  </div>
-                  <div>
-                    <dt data-i18n="work.year">Year</dt>
-                    <dd>2026</dd>
-                  </div>
-                  <div>
-                    <dt data-i18n="work.built">Built with</dt>
-                    <dd>HTML, CSS, JavaScript</dd>
-                  </div>
-                </dl>
-                <p class="plate-link" aria-hidden="true">
-                  GitHub
-                  <svg
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.8"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  >
-                    <path d="M7 17 17 7M8 7h9v9" />
-                  </svg>
-                </p>
-              </div>
-            </li>
           </ol>
         </div>
       </section>
@@ -2151,12 +1962,6 @@
             "work.2.category": "Geliştirici araçları",
             "work.2.desc":
               "Bir sonraki uygulaman için sağlam bir başlangıç. Clean Architecture, BLoC ve çevrimdışı öncelikli depolamayla geliştirmeye hazır.",
-            "work.3.category": "Oyun geliştirme",
-            "work.3.desc":
-              "Flutter ile sonsuz bir yol. Flame oyun motoruyla gerçek zamanlı oyun deneyimi üzerine bir çalışma.",
-            "work.4.category": "Kişisel web sitesi",
-            "work.4.desc":
-              "İnternette sade ve hızlı bir kişisel alan. İki dil, iki tema ve ayrıntılara gösterilen özen.",
             "notes.title": "Notlar",
             "notes.more": "Tüm notlar",
             "xp.title": "Deneyim",

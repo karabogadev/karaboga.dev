@@ -68,3 +68,12 @@ kaldırttı. Kural:
   müsaitlik etiketi, bölüm tanıtım cümleleri, "konuşalım" türü açıklamalar da
   fazlalık. Bir bölüm başlığı ve içeriğinden ibaret; yeni metin önerme.
 
+## İsteği doğru okumak
+
+2026-12-29: "X'i ekleme" isteği "ekle" diye okundu ve istenmeyen bir proje
+sayfaya kondu. Kural:
+
+- Türkçede "-me / -ma" ile biten emir olumsuzdur: "ekleme" = ekleme, koyma.
+  Cümle iki türlü okunabiliyorsa işe başlamadan tek cümleyle sor.
+- Bu repo herkese açık. Private bir repodaki proje, Cihat adını vererek
+  istemedikçe ne sayfaya ne de `tasks/` notlarına ya da commit mesajına girer.
