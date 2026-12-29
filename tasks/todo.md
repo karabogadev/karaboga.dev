@@ -5,6 +5,8 @@
 - [x] İki plaka, çevirileri ve yalnızca onların kullandığı stiller silindi
 - [x] `DESIGN.md`, `README.md`, `dateModified` ve sitemap `lastmod` güncellendi
 - [x] Headless Brave ile 6 genişlik × EN/TR × açık/koyu, JS kapalı, reduced motion
+- [x] Cihat'ın onayıyla iki plaka eklendi: CrewNotch ve Reel Pilot. Metin ve çizimler
+      repoların README'lerinden; aynı kontroller yeniden koşuldu (135, 0 hata)
 
 ---
 
